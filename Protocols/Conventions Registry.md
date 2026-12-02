@@ -2,7 +2,7 @@
 title: Conventions Registry
 type: protocol
 created: '2026-06-13'
-updated: 2026-11-22
+updated: 2026-12-02
 origin: DW-S181 2026-06-13
 operator: Andrew
 priority: high
@@ -177,3 +177,5 @@ Entries live as section files in the `Conventions Registry/` folder beside this 
 ![[38.0 Project looks - the ledger line]]
 
 ![[39.0 Shared add-only registers]]
+
+![[40.0 Own-file writes]]

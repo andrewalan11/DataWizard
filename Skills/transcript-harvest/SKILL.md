@@ -6,8 +6,8 @@ description: >-
   transcripts with harvest_status: pending, or any transcript with harvest_for
   YAML set. Covers video, podcast, meeting, and voice memo transcripts.
 type: skill
-updated: '2026-11-22'
-version: '0.10.1'
+updated: '2026-12-02'
+version: '0.10.2'
 edit_log:
   - DW-S158 2026-06-08
   - "MMM meta-learning plant 2026-06-09: added Step 4 (check existing vault
@@ -28,6 +28,7 @@ edit_log:
   - 'DW-S456 2026-11-02 - v0.9.4: depersonalized examples (names replaced with neutral placeholders)'
   - 'DW-S470 2026-11-06 - v0.10.0: Step 8 harvest_status is a roll-up on multi-project sources; new Accept a hub section step; speaker-label slip line in Segmentation; Step 2 stops pointing at the Fathom Meeting Index (D167, D168)'
   - 'DW-S525 2026-11-22 - v0.10.1: Step 5 reads the spelling list before naming people (Vault Config spelling_list, Registry 39.0); three-case speaker rule after Speaker labels slip (D187)'
+  - 'DW-S567 2026-12-02 - v0.10.2: step 10 writes to the session entry, not 0.2 (D195)'
 ---
 
 # Transcript Harvest Skill
@@ -61,7 +62,7 @@ Harvest content from transcripts (video, podcast, meeting, voice memo) into proj
 7. **Harvest into destination docs** — synthesize relevant content into project documents. Use citation format: `([[NoteTitle#Section Header|YYYY-MM-DD — Section Name]])`. Don't transcribe — synthesize.
 8. **Update source YAML** -- set `harvested_into` (with section-level anchors), `harvest_date`, and `harvest_notes`. For re-harvests, append to `harvested_into` and convert `harvest_date` to an array (most recent last). **Single-project source:** also set `harvest_status` (`harvested`, or `reviewed` with `harvest_notes` explaining why nothing was harvested). **Source routed to two or more projects** (`harvest_for` lists two or more): add your own `harvest_log` line instead and never hand-set `harvest_status` - it is a roll-up of every project's latest line (grammar, roll-up and backfill rule: [[YAML Schema]], Harvest Tracking).
 9. **Update Harvest Log** -- add or update a row in `0.4 Harvest Log - [Project].md` with source, harvest date, destinations, and agent.
-10. **Session log** -- add harvest details to `0.2 Session Log.md` at the end of the session as part of normal session logging -- not after each individual source.
+10. **Session log** -- add harvest details to the session entry (your own file) at the end of the session as part of normal session logging -- not after each individual source. Do not write them into the 0.2 page.
 
 ## Segmentation (before you harvest)
 

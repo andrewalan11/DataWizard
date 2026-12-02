@@ -7,8 +7,8 @@ description: >-
   stale', or when a project's scope has shifted and its routing signals need
   refreshing. Also triggered by the scheduled Content Interests audit.
 type: skill
-version: '1.4.2'
-updated: '2026-08-30'
+version: '1.4.3'
+updated: '2026-12-02'
 edit_log:
   - DW-S196 2026-06-22 - repointed session-closer step refs to the renamed
     periodic threshold checks step (v4.0 renumber)
@@ -16,6 +16,7 @@ edit_log:
     threshold step"
   - "DW-S312 2026-08-30 - D114 cadence-pointer sweep: threshold-check
     references repointed to the Review Automation guide (S312 Seed review)"
+  - 'DW-S567 2026-12-02 - v1.4.3: reads the session log folder, not the shell (D195)'
 ---
 
 # Content Interests Review Skill
@@ -61,7 +62,7 @@ If the 0.0 is missing or on a very old protocol version (below 1.6), flag that t
 
 ### Step 2: Read recent activity
 
-Read the project's recent session log to understand current activity. For projects with a shell+sections session log architecture, start with the shell file -- it gives you section titles and date ranges for the full project history. Then read the last 2-3 section files for detail. For projects with a single session log file, read the last 5-10 entries (or all entries if fewer than 5 exist). For mature projects with 50+ sessions, the shell overview is more valuable than trying to read many individual entries -- you're looking for trajectory and active domains, not exhaustive detail.
+Read the project's recent session log to understand current activity. For projects with a sectioned session log, start by listing the session log folder -- the file names, `section` numbers and dates give you the full project history (the 0.2 page may be a legacy shell or a static page; the folder is the same either way). Then read the last 2-3 section files for detail. For projects with a single session log file, read the last 5-10 entries (or all entries if fewer than 5 exist). For mature projects with 50+ sessions, the folder listing is more valuable than trying to read many individual entries -- you're looking for trajectory and active domains, not exhaustive detail.
 
 You're looking for:
 

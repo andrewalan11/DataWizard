@@ -6,9 +6,9 @@ description: >-
   narrative order, and routes findings. Triggers on: 'DW review', 'audit this
   project', 'check project health', or when the review-automation cadence flags an audit due.
 type: skill
-version: '2.1.3'
+version: '2.1.4'
 created: '2026-05-23'
-updated: '2026-11-15'
+updated: '2026-12-02'
 operator: Andrew
 edit_log:
   - "DW-S179 2026-06-12 - v2.0: consumes dw_lint report (P2), judgment checks
@@ -24,6 +24,7 @@ edit_log:
   - 'DW-S400 2026-10-12 - v2.1.1: Step 0 cross-project --config / --vault-root note (C9/G4 false positives)'
   - 'DW-S446 2026-10-31 - v2.1.2: Action Items required once the first item is filed (matches the 0.x slot rule)'
   - 'DW-S511 2026-11-15 - v2.1.3: J1 - a 0.0 without a last_meta_learning_review stamp is a finding (B-0346, KO S93 FR)'
+  - 'DW-S567 2026-12-02 - v2.1.4: no stamp findings on shared files with two or more operators; static 0.2 page is not a shell (D195)'
 ---
 
 # Project Health Audit Skill
@@ -82,7 +83,7 @@ Lint's G2 checks slot NAMING; this check asks whether the project HAS what it ne
 - **Reserved standard 0.6-0.13** (only if the project uses the capability): 0.6 Registry, 0.7 Quest Log, 0.8 Health Audit Log, 0.9 Quest Dashboard, 0.10 Team Dashboard, 0.11 content-interest scan log.
 - Judgment call: a project doing harvesting without a 0.4, or a team project without a 0.10, is a gap; a solo project without a 0.10 is fine.
 
-Frontmatter on infrastructure files: `updated:` and `edit_log:` present. (Do NOT require `datawizard_protocol_version` — retired per D93; drop the pin when touching a file that has one.)
+Frontmatter on infrastructure files: `updated:` and `edit_log:` present. In a project with two or more operators, do not flag a stale `updated:` or a short `edit_log` on shared multi-writer files: sessions do not stamp them (YAML Schema 4.0, Shared Multi-Writer Files; Conventions Registry 40.0). (Do NOT require `datawizard_protocol_version` — retired per D93; drop the pin when touching a file that has one.)
 
 A 0.0 without a `last_meta_learning_review:` field (`none` before the first review) is a finding: without it every meta-learning scan guesses its own start point.
 
@@ -117,7 +118,7 @@ Read 3-5 key files (0.0, newest session entry, one section file, one recently-mo
 
 ### J6: Date Consistency (Full scope, advisory)
 
-Flag files where YAML `updated:` is more than ~30 days older than filesystem mtime — suggests edits outside DW sessions. Git operations reset mtimes, so advisory only; frontmatter dates are authoritative.
+Flag files where YAML `updated:` is more than ~30 days older than filesystem mtime — suggests edits outside DW sessions. Git operations reset mtimes, so advisory only; frontmatter dates are authoritative. Skip shared multi-writer files in projects with two or more operators: their `updated:` is frozen by rule, so the gap is expected, not a finding (YAML Schema 4.0).
 
 ### J7: Pointers Carry No Status
 
@@ -178,7 +179,7 @@ When delegating review across parallel subagents (S163 covered ~183K words in on
 For vaults without Python tooling, hand-run the old mechanical categories, condensed:
 
 1. **Infrastructure presence** — J1 list above.
-2. **Shell-section sync** — for each shell: list the sections folder, parse `![[...]]` embeds, compare both directions.
+2. **Shell-section sync** — for each shell: list the sections folder, parse `![[...]]` embeds, compare both directions. A static 0.2 page (`log_view: folder`) has no embeds and is not a shell: skip it.
 3. **YAML compliance** — `type:` lowercase and valid; `created:`/`updated:` in YYYY-MM-DD; section files have `parent:` + `edit_log:`; harvest fields use valid values and wikilinks.
 4. **Filename safety** — no `? | * < > " \ :`, tab, NBSP, CR, em-dashes, curly quotes, consecutive spaces, trailing space before extension (see `Seed/Guides/Filename Safety.md`).
 5. **Stale conventions** — `~`-prefix meta-folders, Roman-numeral section headers, `_Archive - ` folder naming (D87: xArchive), missing `- ProjectName` suffixes, shells with inline content.

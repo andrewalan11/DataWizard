@@ -2,7 +2,7 @@
 title: Harvest Workflow Guide
 type: guide
 created: '2026-04-25'
-updated: '2026-11-06'
+updated: '2026-12-02'
 operator: Andrew
 status: active
 edit_log:
@@ -14,6 +14,7 @@ edit_log:
   - 'DW-S456 2026-11-02 - removed two dead links to a maintainer-only design note (release smoke test blocker)'
   - 'DW-S456 2026-11-02 - depersonalized examples (names replaced with neutral placeholders)'
   - 'DW-S470 2026-11-06 - Fathom Meeting Index reference removed (index archived); speaker-label slip line; multi-project sources close per-project harvest_log lines (D168)'
+  - 'DW-S567 2026-12-02 - Step 3 writes to the session entry, not 0.2 (D195)'
 tags:
   - protocol
   - harvesting
@@ -163,7 +164,7 @@ The Pending section doubles as a lightweight harvest queue:
 
 ### Step 3: Session Log
 
-Add harvest details to `0.2 Session Log.md` at the end of the session as part of normal session logging -- not after each individual source. The harvest narrative is part of the session entry, not a separate log.
+Add harvest details to the session entry (your own file) at the end of the session as part of normal session logging -- not after each individual source. Do not write them into the 0.2 page. The harvest narrative is part of the session entry, not a separate log.
 
 ## Edge Cases
 

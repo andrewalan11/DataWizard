@@ -5,13 +5,15 @@ edit_log:
     diagnosis tree, executor chain, first-render expectations)"
   - 'DW-S330 2026-09-04 - canary refinement: must arrive by sync, never created locally; no watch row trusted until a synced-in canary round-trips (WV_2026-09-02_JC_02)'
   - 'DW-S400 2026-10-12 - Activation recipe section (five steps; drift lint named as planned)'
+  - 'DW-S567 2026-12-02 - activation step 2: cutover note is an operator-directed write (D195)'
 maturity: working
 operator: Andrew
 seed_version: 1.2.0
 title: Team Attention Rollout
 type: guide
-updated: 2026-10-12
+updated: 2026-12-02
 ---
+
 # Team Attention Rollout
 
 *How a multi-operator project turns the flag machinery on -- and verifies, per person, that it actually delivers. The mechanism itself lives elsewhere: field definitions in the [[YAML Schema]] (Team Coordination Fields), the orientation sweep in the Project Instructions (Orientation Step 6) and [[Orientation Flag Sweep - Query Spec]], set-time anatomy and the expiry pass in the session-closer skill (Steps 3.12-3.13). This guide covers activation: what must be true before the system is live, how to test it, and how to diagnose a flag that did not arrive.*
@@ -27,7 +29,7 @@ The flag system's own history is the cautionary tale: the write side shipped fir
 Switching a project from solo to multi-operator has now run twice in the field and has settled into five steps (two activations, 2026-08 and 2026-09). The steps say what changes. The sections below say what must be true and how to test it.
 
 1. **0.0 Project Guidelines** gains the operator registry, the composite session ID format (session-closer skill, Session Identifier Format) and the canonical-channel rule (Preconditions, item 5). The registry is what turns the flag sweep on.
-2. **The 0.2 session log shell** gains a cutover note: numbered history stays as written, and entries use composite IDs from the activation date on.
+2. **The 0.2 session log page** gains a cutover note: numbered history stays as written, and entries use composite IDs from the activation date on. The note is an operator-directed write (Conventions Registry 40.0): the activation session adds it because the operator asked, unstamped once the project has two operators. On a static page (`log_view: folder`), put it in the page's how-to-read paragraph.
 3. **A flag queue page** is created from [[Flag Queue Page Template]] (Preconditions, item 4).
 4. **Canary flags are planted in both directions**, each arriving by sync. The delivery test is the Rollout protocol below.
 5. **The activation session claims in the new format**, so the first composite ID is on disk before anyone else needs to copy it.

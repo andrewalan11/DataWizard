@@ -10,9 +10,9 @@ description: >-
   planting. Also use when the user wants to set up automated learning extraction
   for any DW project.
 type: skill
-version: '1.4.4'
+version: '1.4.5'
 created: '2026-06-01'
-updated: 2026-11-15
+updated: 2026-12-02
 edit_log:
   - DW-S185 2026-06-15 - platform/environment routing hint (Step 4 Deferred)
   - "DW-S243 2026-08-05 - v1.3: Step 3 header-variant note (### Findings treated
@@ -31,6 +31,7 @@ edit_log:
   - 'DW-S330 2026-09-04 - v1.4.2: Step 5 write path moved to the infrastructure folder Learning Reports (Weave FR WV_2026-09-02_AA_01; single home = Review Automation guide)'
   - 'DW-S433 2026-10-21 - v1.4.3: Step 4 Already planted - a tracked-in claim names the file and quotes the line, else "no tracking line found" (points at session-closer Step 3.5)'
   - 'DW-S511 2026-11-15 - v1.4.4: Step 2 missing stamp - add it once (baseline only) or flag, plus report scan_baseline field (B-0346, KO S93 FR); Step 4 check earlier Review Outcomes before reporting a family as new (confirm-home)'
+  - 'DW-S567 2026-12-02 - v1.4.5: reads the session log folder, legacy shell or static page; composite ids (D195)'
 ---
 
 # Meta-Learning Scan
@@ -66,9 +67,9 @@ DW projects use two structural patterns. Try the full convention first; fall bac
 **Full convention** (larger projects like DataWizard):
 1. **Infrastructure folder**: `{home}/_Infrastructure - {ProjectName}/`
 2. **Project Guidelines**: `0.0 Project Guidelines - {ProjectName}.md` in the infrastructure folder
-3. **Session Log shell**: `0.2 Session Log - {ProjectName}.md` in the infrastructure folder
+3. **Session Log page**: `0.2 Session Log - {ProjectName}.md` in the infrastructure folder (a legacy shell of embeds, or a static page with `log_view: folder` and a Bases list; either way the entries are the files in the sections folder)
 4. **Session Log sections**: `{home}/_Sections - {ProjectName}/Session Log/`
-5. **Session log type**: sectioned (shell with section file embeds)
+5. **Session log type**: sectioned (entries are files in the sections folder; list the folder, do not read the 0.2 page for the list)
 
 **Flat structure** (smaller projects like LocationScout):
 1. **Project Guidelines**: `0.0 Project Guidelines - {ProjectName}.md` directly in `{home}/`
@@ -87,7 +88,7 @@ If neither 0.0 nor 0.2 can be found in either location, abort with a clear error
 
 Parse the session number from `last_meta_learning_review`. If the field is missing, do not just guess. Take the baseline from the newest `status: reviewed` report in the project's Learning Reports folder (the end of its `scan_range`), else `none` (start at session 0). Add the field once to 0.0 frontmatter with that value; if this run may not edit 0.0, post a one-line flag to the operator instead. Either way, write the baseline into the report's `scan_baseline:` field (Step 5), never as free text in `last_review_session:`. (Six Kosmosis reports each guessed a different start while the field stayed absent; Kosmosis, 2026-11.)
 
-**Sectioned session logs:** List all files in the Session Log sections folder. Extract session numbers from filenames (pattern: `N.0 Session NNN - ...`). Identify all sessions with numbers greater than the last-reviewed session.
+**Sectioned session logs:** List all files in the Session Log sections folder. Extract session numbers from filenames (pattern: `N.0 Session NNN - ...`). Projects with two or more operators use composite ids in the file name instead (pattern `PROJ_YYYY-MM-DD_XX_NN`); order those by `closed:`, else by date, then name. Skip claim stubs (names with "in progress") and `.bak` files. Identify all sessions with numbers greater than the last-reviewed session.
 
 **Inline session logs:** Read the session log file and identify session entries by their headers. Session headers vary across projects -- look for patterns like `## LS S01:`, `## Session 5:`, `## 2026-03-22 --`, or `## {Abbrev} S{NN}:`. Extract session identifiers and map them to a comparable sequence. For projects with unnumbered early entries (common in bootstrapping), assign sequence positions by document order and only scan entries that have explicit session numbers or `### Learnings` sections.
 

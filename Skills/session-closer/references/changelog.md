@@ -3,20 +3,15 @@ title: 'Changelog'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-10-18'
-updated: '2026-11-08'
+updated: '2026-12-01'
 operator: Andrew
 origin: 'DW-S422 2026-10-18 - moved verbatim from session-closer SKILL.md v4.10.3'
 edit_log:
-  - "DW-S422 2026-10-18 - created: moved verbatim from session-closer SKILL.md
-    v4.10.3"
-  - "DW-S422 2026-10-18 - v4.11.0: the v4.10.0 line moved in verbatim from
-    SKILL.md frontmatter (rolling window)"
-  - "DW-S424 2026-10-19 - v4.11.1: the v4.10.1 line moved in verbatim from
-    SKILL.md frontmatter (rolling window)"
-  - 'DW-S433 2026-10-21 - v4.11.2: the v4.10.2 line moved in verbatim from SKILL.md frontmatter (rolling window)'
-  - 'DW-S443 2026-10-28 - v4.11.3: the v4.10.3 line moved in verbatim from SKILL.md frontmatter (rolling window)'
-  - 'DW-S446 2026-10-31 - v4.11.4: the v4.10.4 line moved in verbatim from SKILL.md frontmatter (rolling window)'
   - 'DW-S480 2026-11-08 - v4.11.6: the v4.11.0 line moved in verbatim from SKILL.md frontmatter (rolling window)'
+  - 'DW-S539 2026-11-25 - v4.12.0: the v4.11.3, v4.11.2 and v4.11.1 lines moved in verbatim from SKILL.md frontmatter (rolling window); v4.12.0 entry; incident notes section added'
+  - 'DW-S539 2026-11-25 - review fix and rulings pass: v4.11.4 line rolled in from SKILL.md frontmatter (rolling window); v4.12.0 entry rewritten to final state; four older edit_log lines of this file rotated into the block (5-entry window)'
+  - 'DW-S552 2026-12-01 - v4.12.1: entry added; the v4.11.5 line moved in verbatim from SKILL.md frontmatter (rolling window); the oldest edit_log line of this file rotated into the block (5-entry window)'
+  - 'DW-S564 2026-12-01 - v4.13.0: entry added; the v4.11.6 line moved in verbatim from SKILL.md frontmatter (rolling window); the oldest edit_log line of this file rotated into the block (5-entry window)'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -24,8 +19,26 @@ edit_log:
 # Changelog
 
 ```yaml
+  - 'DW-S564 2026-12-01 - v4.13.0: the 0.2 page has three forms - static page (frontmatter log_view: folder; the folder is the log), legacy shell (no field, the default; today''s behaviour) and flat file (unchanged); Step 0 table rows for the embed and the orphan sweep, Step 0 reads references/multi-operator-flags.md when 0.0 lists two or more operators, and names the 0.2 form test; Step 2.5 parent wording, new closed field (UTC, YYYY-MM-DDTHH:MMZ, no seconds, written at every close), solo section a whole number unquoted; Step 3 sub-step 1 keeps the number the stub claimed (no re-derive at close, 0.2 not read for numbers), sub-step 4 adds nothing to a static page and one own embed to a legacy shell, unstamped with two or more operators; Step 3.8 never stamps shared multi-writer files with two or more operators, apostrophe rule (write it twice inside a single-quoted entry), item 4 solo only and never the static page; Step 3.9 session log out of the check once the page is static, orphan sweep only on a solo legacy shell; Step 4 points to the shared files a close still writes; multi-operator-flags.md gains Shared files at close and Shell embeds at close (multi-operator-only text placed there to hold SKILL.md size); stub-and-collision.md sub-step 4; output-format.md solo example path fixed, closed in both templates; one Common Mistakes line; intro names this changelog. Not in this version: rollback copies are still written beside the live file; edit_log trim stays off; trim-to-archive, the next group of small closer requests and a moves-only size pass wait for a later version (DataWizard, 2026-12)'
+  - 'DW-S552 2026-12-01 - v4.12.1: Step 2.6 reads active-threads-ledger.md only when an arc was touched, opened or resolved; Step 3.14 reads board-at-close.md for posting only when the session filed an outbound item, holds a claim, or must post an awareness ask; Step 3.8 no trim of edit_log at close (add the line only) until the trim rule moves old lines to an archive and the script and skill agree on who trims, and metadata-and-links.md summary matches; Step 3.5 wording fix; output-format.md legacy roster pointer goes straight to no-ledger-roster.md; Step 4.5 retitled and gains the starter prompt (new references/close-out-chat.md, two Vault Config opener keys, skip rules); one Common Mistakes line'
+  - 'DW-S539 2026-11-25 - v4.12.0: size pass - Step 3 stub, rename, embed and collision detail moved verbatim to references/stub-and-collision.md; Step 2.6 ledger procedure to references/active-threads-ledger.md; Common Mistakes list to references/common-mistakes.md; Step 3.14 board commands and the anything-else branch detail to references/board-at-close.md; Step 3.8 array-append and link-check procedures to references/metadata-and-links.md; Step 3.10 report paths and filename patterns and Step 3.5 environment-bullet detail to references/review-reports-and-plants.md; Step 4 gate-queue bullet detail to references/infrastructure-at-close.md; Step 0 lite list replaced by a compact Step | Lite | Full table carrying the operator tier rulings (Step 1 synthesis check, Step 2.6 and Step 4.5 run in both tiers; Step 4 tool inventory and gate queue run in a lite close only when the session designed, built, brought live or decided something they cover); Synthesis Check folded into Step 1 and Step 3.5; Relationship to Other Files folded into Steps 3 and 4; Step 3 same-day amend reminder; Step 4 tool inventory and gate bullets shortened to rule plus pointer; repeats removed (2.5 title formats, 3.10 lite skip, 3.12-3.13 solo skip); incident stories moved to the notes section below; fixes - SKILL edit_log window, triage pointer, Step 2.5 wording (before writing), single Output Format pointer, owed-list persistence and array re-read timing restored, intro and flat-file wording restored; reference files keep the same 5-entry edit_log window'
+  - 'DW-S480 2026-11-08 - v4.11.6: Step 3.14 branch for a hub-project session that edited files of a solo project (Registry 15.0 exception; D173)'
+  - 'DW-S456 2026-11-02 - v4.11.5: Pre-close reflection - dead link to a maintainer-only note replaced with its two-sentence rationale (release smoke test blocker; Fable-reviewed)'
+  - 'DW-S446 2026-10-31 - Seed error-check fixes: v4.11.4 gate rows, board ids, Harvest Log'
+  - 'DW-S446 2026-10-31 - v4.11.4: the v4.10.4 line moved in verbatim from SKILL.md frontmatter (rolling window)'
+  - 'DW-S443 2026-10-28 - v4.11.3: Step 3.5 tool-behavior bullet - close the source note and its board ask in the same pass as the plant'
+  - 'DW-S443 2026-10-28 - v4.11.3: the v4.10.3 line moved in verbatim from SKILL.md frontmatter (rolling window)'
+  - 'DW-S433 2026-10-21 - v4.11.2: Step 2 a proposed Decision Log entry is written into the entry or a working doc before close (Community Stack ask); Step 3.11 uses the 30 / 50 KB sizes and points at Conventions Registry 7.0'
+  - 'DW-S433 2026-10-21 - v4.11.2: the v4.10.2 line moved in verbatim from SKILL.md frontmatter (rolling window)'
+  - 'DW-S424 2026-10-19 - v4.11.1: Step 3.10 also surfaces pending Look-Back Reports (session look-back scan, leak prevention fix 3)'
+  - "DW-S424 2026-10-19 - v4.11.1: the v4.10.1 line moved in verbatim from
+    SKILL.md frontmatter (rolling window)"
   - 'DW-S422 2026-10-18 - v4.11.0: landing rule - Step 4 action-items bullet made a required landing rule with one dated Waiting-on checklist; Step 2.6 ledger next: is the owed list; Step 3.5 tracking-claim verification; Step 0 lite list; output-format landing check and Waiting-on pointer; Common Mistakes bullet (leak prevention fix 1)'
   - 'DW-S422 2026-10-18 - v4.10.4: sectioned - output templates, multi-operator flag steps, no-ledger roster, triage guidance and old edit_log moved verbatim to references/; steps unchanged'
+  - "DW-S422 2026-10-18 - v4.11.0: the v4.10.0 line moved in verbatim from
+    SKILL.md frontmatter (rolling window)"
+  - "DW-S422 2026-10-18 - created: moved verbatim from session-closer SKILL.md
+    v4.10.3"
   - 'DW-S402 2026-10-13 - v4.10.3: Step 3.14 board asks posted at write time; close verifies and backfills (B-0081)'
   - 'DW-S400 2026-10-12 - v4.10.2: Step 3.8 link-resolution check (dw_lint C5 or find recipe)'
   - 'DW-S398 2026-10-12 - v4.10.1: Step 3.14 awareness posting question (intent: awareness, ruling R8)'
@@ -102,3 +115,18 @@ edit_log:
     tier (D127)"
   - 'DW-S330 2026-09-04 - v4.8.1: Step 3.10 listing path moved to the infrastructure folder Learning Reports (Weave FR WV_2026-09-02_AA_01; single home = Review Automation guide)'
 ```
+
+## Why these rules exist (incident notes)
+
+Story sentences moved out of SKILL.md at v4.12.0 (DW-S539), word for word, with the step each belongs to. SKILL.md keeps the rule and its short provenance stamp.
+
+- **Step 2 - a proposed Decision Log entry is written down before close** (Community Stack, 2026-10): "one project had to rebuild a proposed decision from the records a session later."
+- **Step 2.6 - no-ledger mode is REQUIRED** (Field failure, 2026-07, multi-operator project): "three consecutive closes correctly detected the missing ledger, then dropped the roster entirely -- leaving that operator's open arcs invisible to the rest of the team."
+- **Step 2.6 - standing proposals: check before carrying, strike on resolution** (DataWizard, 2026-08): "One proposal propagated through roughly ten handoffs after its spec was already complete."
+- **Step 3.5 - Environment / tool-behavior class** (DataWizard): "six environment facts from one such session sat unrouted for two months until a meta-learning review found them."
+- **Step 3.5 - close the source note in the same pass as the plant** (DataWizard, 2026-10): "one sweep found 8 of 13 incoming notes already planted in earlier releases but still open, with their board asks."
+- **Step 3.6 - convention-change check:** "Five weeks of undocumented convention change (the _ prefix migration, S58-S63) is the pattern this prevents."
+- **Step 3.9 - section-shell sync** (rationale, moved with the size pass): "This catches the most common drift pattern -- adding sections without updating the shell -- at the point of creation, plus the parallel-instance variant where one instance writes its entry and skips the patch."
+- **Step 3.8 - metadata verification** (rationale, moved with the size pass): "This step catches metadata drift at the source rather than requiring periodic remediation passes."
+- **Step 4 - the landing rule** (DataWizard, 2026-10): "two look-backs found about one open item in three not where the next reader would look."
+- **Step 4 - Tool inventory** (rationale; the full case is in Working Principles, "Check the tool inventory before designing a tool"): "the inventory exists so a later instance in any project can ask 'does something like this already exist?' before designing it again."

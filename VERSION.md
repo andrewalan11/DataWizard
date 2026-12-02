@@ -1,5 +1,5 @@
 
-seed: 1.15.8
+seed: 1.16.0
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,26 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.0
+
+**Minor release (2026-12-02): session-closer 4.13.0 and own-file writes.** A close now writes the session's own files, ends with a starter prompt for the next session, and records the close time. Projects with two or more operators no longer get shared files stamped at close. Shipped in the Seed:
+
+- `Skills/session-closer/` 4.13.0 (was 4.11.7): ends with a starter prompt for the next session (Step 4.5, `references/close-out-chat.md`, keys in `Vault Config.md` "Session prompts"); writes `closed: 2026-12-02THH:MMZ` (UTC, to the minute, unquoted) on the entry; keeps the claimed session number; adds one edit_log line at close and trims none; with two or more operators, no `updated:` or edit_log stamps on shared files at close (Registry 40.0). SKILL.md is sectioned: eight new `references/` files (active-threads-ledger, board-at-close, close-out-chat, common-mistakes, infrastructure-at-close, metadata-and-links, review-reports-and-plants, stub-and-collision). Story sentences moved word for word to `references/changelog.md`.
+- `Protocols/Conventions Registry/40.0 Own-file writes.md` (new): at orientation and close a session writes its own files; the shared files a close still writes are named in the closer; static or legacy 0.2 page; the `closed:` field; union merge pointer. `Conventions Registry.md` embeds it. Pointer edits in 2.0 (0.2 row), 7.0 (growth bullet), 13.0 (one file per decision with two or more operators), 29.0 (shared counters) and 39.0 (register lines are operator-directed writes).
+- `Protocols/YAML Schema/1.0 YAML Schema - Core Fields.md`: `closed:`, `section` and `log_view: folder` fields; the `updated:` exception for shared multi-writer files. `4.0 YAML Schema - Dates, Provenance and AI Content.md`: date exception for `closed:`; new heading "Shared Multi-Writer Files (Two or More Operators)".
+- `Templates/Session Log Page - Template.md` (new, a static 0.2 page; nothing changes for a project until its 0.2 page carries `log_view: folder`) and `Templates/Vault Config - Template.md` (new, the starter-prompt keys and common Paths rows).
+- `Guides/Git Guide/9.0 Troubleshooting.md`: new section "Union Merge for Add-Only Files (`merge=union`)" - safe only for add-only, unstamped files. Smaller wording edits in `Harvest Workflow Guide.md`, `Team Attention Rollout.md`, and MCP Reliability 8.0 and 10.0 (session details go to the session entry; shell patches are for legacy shells only).
+- Skills: document-harvest v0.5.5, transcript-harvest v0.10.2 (harvest details go to the session entry, not `0.2 Session Log.md`); meta-learning-scan v1.4.5, content-interests-review v1.4.3 (read the session log folder); project-health-audit v2.1.4 (no stamp findings on shared files with two or more operators; a static 0.2 page is not a shell).
+- `SKILLS.md`: the six rows. `README.md`: the Templates line.
+
+**Not in this release:** Project Instructions 5.0 (the PI stays 4.10); the YAML Schema 4.0 sentence on doubled apostrophes in quoted edit_log lines (moved to 2.0.1); the edit_log trim-to-archive rule (2.0.1); rollback copies to an archive mirror; lint changes for the 0.2 shell.
+
+**What to do:** nothing breaks. Run `update_seed.sh`. Optional: copy `Templates/Vault Config - Template.md`'s "Session prompts" section into your own `Vault Config.md` to fill the starter prompt.
+
+**Heads-up for projects with two or more operators:** from your next close on 4.13.0, the closer stops stamping shared files (the 0.2 shell, 0.5 action items and other shared multi-writer files). The close adds only its own embed and runs no orphan sweep. This is not yet run in a project with two or more operators; watch the first close and check the entry.
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. (DataWizard, 2026-12)
 
 ## What's New in 1.15.8
 

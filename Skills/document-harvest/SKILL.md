@@ -7,8 +7,8 @@ description: >-
   pending, or hand-highlighted documents. NOT for transcripts - use
   transcript-harvest instead.
 type: skill
-updated: '2026-11-19'
-version: '0.5.4'
+updated: '2026-12-02'
+version: '0.5.5'
 edit_log:
   - "MMM meta-learning plant 2026-06-09: added Step 3 (triage before fetching),
     renumbered"
@@ -23,6 +23,7 @@ edit_log:
   - 'DW-S446 2026-10-31 - Seed error-check fixes: v0.5.2 Harvest Log name'
   - 'DW-S456 2026-11-02 - v0.5.3: depersonalized example (a guest name replaced)'
   - 'DW-S523 2026-11-19 - v0.5.4: Not-for pointer to the hub reading (D186)'
+  - 'DW-S567 2026-12-02 - v0.5.5: step 8 writes to the session entry, not 0.2 (D195)'
 ---
 
 # Document Harvest Skill
@@ -56,7 +57,7 @@ Harvest content from non-transcript sources — articles, clippings, research do
 5. **Harvest into destination docs** -- synthesize relevant content into project documents. Use citation format: `([[Source Title#Section|YYYY-MM-DD]])`. If `highlighted_by_hand: true`, focus on highlighted passages first. Synthesize, don't copy -- restate ideas in the voice of the destination document.
 6. **Update source YAML** -- set `harvest_status`, `harvested_into` (with section-level anchors), `harvest_date`, and `harvest_notes`. For re-harvests, append to `harvested_into` and convert `harvest_date` to an array (most recent last). Or set `harvest_status: reviewed` with `harvest_notes` explaining why nothing was harvested.
 7. **Update Harvest Log** -- add or update a row in `0.4 Harvest Log - [Project].md` with source, harvest date, destinations, and agent.
-8. **Session log** -- add harvest details to `0.2 Session Log.md` at the end of the session as part of normal session logging -- not after each individual source.
+8. **Session log** -- add harvest details to the session entry (your own file) at the end of the session as part of normal session logging -- not after each individual source. Do not write them into the 0.2 page.
 
 ## Block-Level Citations (stamp-on-cite)
 

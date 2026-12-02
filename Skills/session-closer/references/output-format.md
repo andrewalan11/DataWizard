@@ -3,13 +3,15 @@ title: 'Output Format and Templates'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-10-18'
-updated: '2026-10-31'
+updated: '2026-12-01'
 operator: Andrew
 origin: 'DW-S422 2026-10-18 - moved verbatim from session-closer SKILL.md v4.10.3'
 edit_log:
   - 'DW-S422 2026-10-18 - created: moved verbatim from session-closer SKILL.md v4.10.3'
   - 'DW-S422 2026-10-18 - v4.11.0: What-next template gains the landing check line and the Waiting-on pointer line'
   - 'DW-S446 2026-10-31 - Seed error-check fixes: trace link, origin and edit_log'
+  - 'DW-S552 2026-12-01 - v4.12.1: legacy roster pointer goes straight to no-ledger-roster.md'
+  - 'DW-S564 2026-12-01 - v4.13.0: solo example path fixed; closed field in both templates; solo section unquoted; static 0.2 page line'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -18,16 +20,17 @@ edit_log:
 
 ## Output Format
 
-The entry is a section file in the session log folder. Solo-operator example: `0.2 Session Log - Project/13.0 Session 29 - Brief Title.md`. Multi-operator example: `Session Log - Weave Project/WV_2026-06-10_AA_01 - Brief Title.md`.
+The entry is a section file in the session log folder. Solo-operator example: `_Sections - Project/Session Log/13.0 Session 29 - Brief Title.md`. Multi-operator example: `Session Log - Weave Project/WV_2026-06-10_AA_01 - Brief Title.md`.
 
 **Frontmatter (solo-operator):**
 ```yaml
 title: "Session N - Brief Descriptive Title"
 type: project-doc
 parent: "[[0.2 Session Log - Project]]"
-section: N
+section: N            # whole number, unquoted
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+closed: YYYY-MM-DDTHH:MMZ   # UTC, written at every close
 operator: FirstName
 origin: 'PROJ-SNN YYYY-MM-DD - created'
 edit_log:
@@ -43,12 +46,15 @@ parent: "[[0.2 Session Log]]"
 section: "WV_2026-06-10_AA_01"
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+closed: YYYY-MM-DDTHH:MMZ   # UTC, written at every close
 operator: FirstName
 origin: 'PROJ_YYYY-MM-DD_INITIALS_NN - created'
 edit_log:
   - 'PROJ_YYYY-MM-DD_INITIALS_NN - created'
 seed_version: "[seed: from VERSION.md]"
 ```
+
+The 0.2 page is not edited at close when it is static (SKILL.md Step 3, sub-step 4).
 
 **Content structure:**
 
@@ -127,7 +133,7 @@ Adapt detail to the work type:
 
 Open parallel arcs live in the Active Threads ledger: [[Active Threads - {Project}]]
 (maintained in place at close -- not duplicated in the entry). For projects without
-a ledger, keep the roster inline here instead -- see Step 2.6 for the legacy format
+a ledger, keep the roster inline here instead -- see `no-ledger-roster.md` (this folder) for the legacy format
 (bold numbered name, session range, 2-3 sentences of remaining work, key doc paths).
 ```
 

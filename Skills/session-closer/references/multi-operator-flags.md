@@ -3,16 +3,34 @@ title: 'Multi-Operator Flags'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-10-18'
-updated: '2026-10-18'
+updated: '2026-12-01'
 operator: Andrew
 origin: 'DW-S422 2026-10-18 - moved verbatim from session-closer SKILL.md v4.10.3'
 edit_log:
   - 'DW-S422 2026-10-18 - created: moved verbatim from session-closer SKILL.md v4.10.3'
+  - 'DW-S564 2026-12-01 - v4.13.0: read at Step 0; Shared files at close and Shell embeds at close sections'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
 
 # Multi-Operator Flags
+
+Read at session-closer Step 0 when 0.0 lists two or more operators; used at Steps 3.8, 3.9, 3.12, 3.13 and 4. The binding rules are in SKILL.md at those steps. Solo projects do not read this file.
+
+## Shared files at close (Steps 3.8 and 4)
+
+Binding rule (SKILL.md Step 3.8): never stamp shared multi-writer files at close.
+
+**Shared files with two or more operators.** Skip Step 3.8 items 2-4 for shared multi-writer files (Conventions Registry 40.0; YAML Schema 4.0, Shared Multi-Writer Files): no `updated:` change, no `edit_log` line, no shell bump. List them in "Files updated" as usual. Own files (entry, stub, own decision file) are stamped as Step 3.8 says. Leave shared files out of the `stamp_editlog.py` manifest. With two or more operators, shared multi-writer files get no new `edit_log` lines after birth (YAML Schema 4.0).
+
+**Shared files a close still writes.** Still written at close, until they become views: 0.5 action items, the Active Threads ledger, the Harvest Log, the gate queue, the tool inventory, and the flag-expiry pass. With two or more operators they are written unstamped (above). Which of them become views is still open.
+
+## Shell embeds at close (Step 3.9)
+
+Binding rule (SKILL.md Steps 3 and 3.9): with two or more operators, a session adds only its own embed and never stamps a shell.
+
+- **Legacy 0.2 shell** (no `log_view` field): add one embed line for your own entry (Step 3, sub-step 4), unstamped. Never add another session's embed; no orphan sweep (Registry 40.0). A static 0.2 page (`log_view: folder`) gets no embed at all.
+- **Union-list shells** (Registry 40.0): add the embed at close. **Other shells:** check that the embed made with the file is there, add it if missing, unstamped. Other shell growth (a new continuation file) belongs to the operator-directed work that made it.
 
 ## Team flag prompt
 

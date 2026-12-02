@@ -293,7 +293,7 @@ _DataWizard/Seed/
   Skills/                - One folder per skill; SKILLS.md is the catalog
   Scripts/               - Classification, segmentation, routing, sync, converter and look line (look_write.py) scripts
   Config/                - Default configuration (enrichment_defaults.yaml)
-  Templates/             - Templates for shared files (Coordination Board, Operator Gate Queue)
+  Templates/             - Templates for shared files (Coordination Board, Operator Gate Queue) and starters (Session Log Page, Vault Config)
   Guides/                - Setup and reference guides (Git Guide, Vault Structure Guide, Filename Safety, Federation Guide, Seed Install and Update, MCP Reliability, Cowork Scheduled Tasks, and more)
 ```
 
@@ -301,7 +301,7 @@ _DataWizard/Seed/
 
 In a flat clone, `update_seed.sh` and `update_seed.ps1` still work, and they print a short notice. Agent sessions expect `_DataWizard/Seed/`, so nesting is the better long-term shape: see `Guides/Seed Install and Update.md`, section "Nesting a flat clone".
 
-One file you may see referenced that is NOT in the shipped Seed: `Vault Config.md` (user-specific paths and settings). It is deliberately kept out of the shared Seed so each vault keeps its own. (For the technically inclined: it's listed in `.gitignore`.) If a guide or skill asks for it and it doesn't exist yet, create it in your Seed folder (`_DataWizard/Seed/`, or `_DataWizard/` in a flat clone) as `Vault Config.md`, with the paths it asks about.
+One file you may see referenced that is NOT in the shipped Seed: `Vault Config.md` (user-specific paths and settings). It is deliberately kept out of the shared Seed so each vault keeps its own. (For the technically inclined: it's listed in `.gitignore`.) If a guide or skill asks for it and it doesn't exist yet, create it in your Seed folder (`_DataWizard/Seed/`, or `_DataWizard/` in a flat clone) as `Vault Config.md`, with the paths it asks about. A starter with the common keys, all empty: `Templates/Vault Config - Template.md`.
 
 ---
 
