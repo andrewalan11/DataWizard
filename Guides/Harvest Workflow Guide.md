@@ -15,6 +15,7 @@ edit_log:
   - 'DW-S456 2026-11-02 - depersonalized examples (names replaced with neutral placeholders)'
   - 'DW-S470 2026-11-06 - Fathom Meeting Index reference removed (index archived); speaker-label slip line; multi-project sources close per-project harvest_log lines (D168)'
   - 'DW-S567 2026-12-02 - Step 3 writes to the session entry, not 0.2 (D195)'
+  - 'DW-S568 2026-12-02 - Seed 1.16.1: new check 4 (meeting recorders - Fathom stops when its recorder leaves); Fireflies label drift on rejoin (Weave)'
 tags:
   - protocol
   - harvesting
@@ -68,6 +69,12 @@ Look for `harvest_for` in the source YAML. This tells you which project(s) the c
 
 For transcripts, look for `segmented: true` in YAML. If missing, the transcript needs `##` section headers before harvesting -- these are citation anchor points. Either run `segment_transcript.py` or add headers manually.
 
+### 4. Check the recording is whole (meeting recorders)
+
+A meeting recorder can miss part of a call. Before you harvest, check that the recording runs to the end of the call.
+
+- **Fathom stops when its recorder leaves.** A Fathom recording ends when the person who recorded it drops off the call (here: they rejoined from a phone). The rest of the call is not in Fathom. Look for another bot's recording of the same call (Fireflies or similar). (Weave, 2026-11)
+
 ## During the Harvest
 
 ### Read first, then synthesize
@@ -82,7 +89,7 @@ Use wikilink citations with section anchors: `([[Source Title#Section Header|YYY
 
 - Synthesize, don't transcribe. Restate ideas; don't reproduce the conversation.
 - Preserve tensions and disagreements. Don't flatten nuance.
-- Include speaker attribution where relevant. Transcription speaker labels slip at turn changes (Fathom especially): credit a point by what was said, and note the slip where you correct a label.
+- Include speaker attribution where relevant. Transcription speaker labels slip at turn changes (Fathom especially): credit a point by what was said, and note the slip where you correct a label. Labels also drift when someone rejoins from another device (Fireflies): that person's lines can carry another participant's name. Check attribution against the content before you harvest. (Weave, 2026-11)
 - Extract `lexicon_candidates` if the source contains novel language or framings.
 - For sources with `highlighted_by_hand: true`, focus on highlighted passages first.
 

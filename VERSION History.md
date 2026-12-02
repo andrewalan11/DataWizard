@@ -2,7 +2,7 @@
 title: VERSION History
 type: guide
 created: 2026-10-18
-updated: '2026-11-19'
+updated: '2026-12-02'
 operator: Andrew
 origin: DW-S421 2026-10-18 - What's New entries 1.0.0 to 1.5.0 moved from VERSION.md word for word (size rotation, archivist rule)
 edit_log:
@@ -26,11 +26,12 @@ edit_log:
   - 'DW-S502 2026-11-11 - intro names the new closed part VERSION History - 1.11.16 to 1.13.5.md (size rotation of VERSION.md)'
   - 'DW-S502 2026-11-11 - review fixes: next rotation starts a new closed part named by its version range'
   - 'Seed 1.15.0 2026-11-19 - intro names the new closed part VERSION History - 1.14.0 to 1.14.4.md (size rotation of VERSION.md)'
+  - 'DW-S568 2026-12-02 - Seed 1.16.1: intro names the new closed part VERSION History - 1.14.5 to 1.15.4.md (size rotation of VERSION.md)'
 ---
 
 # VERSION History
 
-Older "What's New" entries of the Seed, moved here from `VERSION.md` word for word. The current version and the newest entries are in `VERSION.md`; entries 1.14.0 to 1.14.4 are in `VERSION History - 1.14.0 to 1.14.4.md`, and 1.11.16 to 1.13.5 are in `VERSION History - 1.11.16 to 1.13.5.md`. When `VERSION.md` passes about 50 KB again, the next rotation starts a new closed part, as 1.11.16 to 1.13.5 did: a file named by its version range (`VERSION History - <oldest> to <newest>.md`), listed here, with the pointer left in `VERSION.md`. Entries 1.10.0 to 1.11.3 are in `VERSION History - 1.10.0 to 1.11.3.md`, and 1.0.0 to 1.9.5 are in `VERSION History - 1.0.0 to 1.9.5.md`; when this file passes about 50 KB, start the next part the same way.
+Older "What's New" entries of the Seed, moved here from `VERSION.md` word for word. The current version and the newest entries are in `VERSION.md`; entries 1.14.5 to 1.15.4 are in `VERSION History - 1.14.5 to 1.15.4.md`, 1.14.0 to 1.14.4 are in `VERSION History - 1.14.0 to 1.14.4.md`, and 1.11.16 to 1.13.5 are in `VERSION History - 1.11.16 to 1.13.5.md`. When `VERSION.md` passes about 50 KB again, the next rotation starts a new closed part, as 1.11.16 to 1.13.5 did: a file named by its version range (`VERSION History - <oldest> to <newest>.md`), listed here, with the pointer left in `VERSION.md`. Entries 1.10.0 to 1.11.3 are in `VERSION History - 1.10.0 to 1.11.3.md`, and 1.0.0 to 1.9.5 are in `VERSION History - 1.0.0 to 1.9.5.md`; when this file passes about 50 KB, start the next part the same way.
 
 ## What's New in 1.11.15
 

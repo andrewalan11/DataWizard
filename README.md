@@ -278,6 +278,7 @@ _DataWizard/Seed/
   README.md              - This file
   VERSION.md             - Version numbers and update instructions
   VERSION History.md     - Older What's New entries (1.11.4 to 1.11.15) and retired notices
+  VERSION History - 1.14.5 to 1.15.4.md  - Closed part of the version history
   VERSION History - 1.14.0 to 1.14.4.md  - Closed part of the version history
   VERSION History - 1.11.16 to 1.13.5.md - Closed part of the version history
   VERSION History - 1.10.0 to 1.11.3.md  - Closed part of the version history
