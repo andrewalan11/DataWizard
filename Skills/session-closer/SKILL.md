@@ -7,16 +7,16 @@ description: >-
   pick up where we left off' in a new thread and there's no log entry for the
   previous session.
 type: skill
-updated: '2026-12-01'
+updated: '2026-12-03'
 origin: 'DW-S158 2026-06-08 - backfilled from the earliest edit_log entry (D127)'
-version: '4.13.0'
+version: '4.13.1'
 edit_log:
   - 'DW-S564 2026-12-01 - v4.13.0: static 0.2 page or legacy shell; closed in UTC; keep the claimed number; multi-operator rules in references/multi-operator-flags.md (read at Step 0); apostrophe fix'
   - 'DW-S552 2026-12-01 - v4.12.1: conditional reads at Steps 2.6 and 3.14; Step 3.8 no trim at close; Step 4.5 starter prompt (references/close-out-chat.md); wording nits'
   - 'DW-S539 2026-11-25 - review fixes and operator tier rulings (Step 0 table, Step 1 both tiers, Step 3 amend reminder, Step 4 lite clause; review 2: Step 0 row 3.12)'
   - 'DW-S539 2026-11-25 - v4.12.0: size pass - detail moved to references (stub-and-collision, active-threads-ledger, common-mistakes, board-at-close, metadata-and-links, review-reports-and-plants, infrastructure-at-close); Step 0 tier table'
-  - 'DW-S530 2026-11-22 - decision status words (B-0478): v4.11.7: Step 2 a proposed Decision Log entry names its status (Binding or Working approach)'
   - 'DW-S564 2026-12-01 - review fixes'
+  - 'DW-S574 2026-12-03 - v4.13.1: approved should-fixes (Backlog item while a release is staged, mv, orphan sweep result, edit_log quoting pointer, flag prompt in chat)'
 ---
 
 # Session Closer Skill
@@ -115,7 +115,7 @@ Before writing, verify all required frontmatter fields are present. Required fie
 - `operator` (human operator's first name -- see Step 3.12)
 - `seed_version` (the `seed:` value from `_DataWizard/Seed/VERSION.md`, read during orientation)
 - `origin` (the creation entry, immutable -- the same entry `edit_log` is seeded with; YAML Schema, Creation-Time Metadata Contract)
-- `edit_log` (this session's identifier, e.g. `"DW-S196 2026-06-22"` -- required on section files)
+- `edit_log` (this session's identifier, e.g. `'DW-S196 2026-06-22'` -- required on section files)
 - `closed` (close time in UTC, every close, from `date -u +%Y-%m-%dT%H:%MZ`, e.g. `2026-11-30T15:42Z`; keep `session_closed:` where the project uses it -- YAML Schema 1.0)
 
 `seed_version` comes from VERSION.md at orientation -- never hardcode it from template examples; it makes team Seed currency visible (a stale version shows at a glance). The former `datawizard_protocol_version` pin is retired (D93); do not add it. Add any missing field before writing; never write an entry with missing required fields -- especially `operator`, which powers team dashboards and authorship queries and is easy to omit when pattern-matching from older logs.
@@ -142,7 +142,7 @@ Write the entry directly (judgment-class items excepted -- see Step 2). Read `re
 The must-do sequence:
 
 1. **Re-list the whole session log section folder before writing** -- never a truncated listing (`ls | head`, newest-first caps) -- and confirm your identifier is not already taken; if another instance took it since orientation, move to the next free one. Keep the number your stub claimed; re-list the folder only to check nobody else holds it. No stub: highest in use plus one. Do not read 0.2 for numbers.
-2. **Stub: confirm it is yours, then overwrite it.** Match the stub's `claim_id` to the one you stamped at orientation (if absent: its focus line and `operator`). Never overwrite a parallel instance's in-progress stub (the S178/S179 collision); if it isn't yours, leave it and claim the next free identifier. Once yours, overwrite it in place with the full final entry (complete frontmatter, no `claim_id`, no `status: in-progress`), **carrying the orientation sweep trace line forward** (PI Orientation Step 6; a lost trace reads as a broken sweep), then rename it to the final title with `move_note`. No stub: write the section file with the final title directly.
+2. **Stub: confirm it is yours, then overwrite it.** Match the stub's `claim_id` to the one you stamped at orientation (if absent: its focus line and `operator`). Never overwrite a parallel instance's in-progress stub (the S178/S179 collision); if it isn't yours, leave it and claim the next free identifier. Once yours, overwrite it in place with the full final entry (complete frontmatter, no `claim_id`, no `status: in-progress`), **carrying the orientation sweep trace line forward** (PI Orientation Step 6; a lost trace reads as a broken sweep), then rename it to the final title with `move_note` (or `mv` in the device shell). No stub: write the section file with the final title directly.
 3. **Verify the rename landed**: re-list the folder; the final filename exists and the "in progress" one is gone. Retry once; if it still fails, keep the stub filename, tell the user, use the on-disk filename in sub-step 4, and rename it next session.
 4. **0.2 page: static or legacy.** Static page (`log_view: folder`): add nothing; the folder is the log. Legacy shell: add one embed line for your own entry (reverse-chronological position), using the filename verified in sub-step 3; replace an old stub embed rather than duplicate it. With two or more operators, do not stamp the shell (Registry 40.0, Shells).
 
@@ -160,7 +160,7 @@ The session log is a handoff document, not a knowledge store: future instances r
 - **Design-doc**: Technical finding that future task-specific work needs: plant it in the specific target doc (e.g. a build edge case goes in the relevant design doc, not just the session log).
 - **Skill-update**: Process improvement that should change how a skill works. Patch the skill now or add a specific action item naming the skill and what to change.
 - **Protocol-update**: Convention change that affects all projects. Handled by Step 3.6 (convention-change check) -- flag it there if not already caught.
-- **Environment / tool-behavior**: a platform, MCP, sandbox, git, or shell gotcha. Never session-log-only. When the session produced one, read `references/review-reports-and-plants.md` now (cluster members, close-the-source detail), then plant each one now in the **Platform and Environment Behaviors** cluster, in the guide it fits, one line with `(project, YYYY-MM)` provenance. **When the behavior came from another project** (an exchange note or a board ask), close the source note and its board ask in the same pass as the plant. (DataWizard, 2026-10)
+- **Environment / tool-behavior**: a platform, MCP, sandbox, git, or shell gotcha. Never session-log-only. When the session produced one, read `references/review-reports-and-plants.md` now (cluster members, close-the-source detail), then plant each one now in the **Platform and Environment Behaviors** cluster, in the guide it fits, one line with `(project, YYYY-MM)` provenance; while a Seed release is staged (pinned hashes) or Seed writes are on hold, record it as a Backlog item to plant once the release lands. **When the behavior came from another project** (an exchange note or a board ask), close the source note and its board ask in the same pass as the plant. (DataWizard, 2026-10)
 
 **Insight-capture awareness.** If the insight-capture skill ran mid-session, start from its report of what was planted where and verify nothing new surfaced since, rather than a from-scratch triage. Otherwise do the full triage.
 
@@ -204,7 +204,7 @@ For each file modified this session (from the "Files updated" and "Files created
 
 1. Verify birth metadata (type, created, updated, operator, origin, edit_log); it should exist from creation (Working Rule 12) -- add any missing field now as a fallback. Missing `origin` (a pre-D127 file): backfill from the earliest edit_log entry, or from `created:` plus the file's operator when no edit_log exists.
 2. Verify `updated:` reflects today's date (YYYY-MM-DD)
-3. Append this session's identifier to `edit_log:` (solo-operator: `'DW-S70 2026-05-23'`; multi-operator: `'WV_2026-06-10_AA_01'`, date embedded). **Single-quote the entry and write any apostrophe in it twice (`''`)** -- a lone apostrophe breaks the frontmatter (Weave, 2026-11); this is for hand edits only: `stamp_editlog.py` quotes the entry itself, so pass it plain text (do not pre-quote); an optional short clause of a few words may follow the date -- narrative belongs in the session log. Deduplicate (never add the session twice). **Do not trim `edit_log` at close; add the line only.** The trim stays off until the trim rule is fixed (old lines move to an archive, never drop) and the script and this skill agree on who trims (DataWizard, 2026-12). The canonical per-file history is this entry's "Files created" / "Files updated" manifest, **required at every close tier**.
+3. Append this session's identifier to `edit_log:` (solo-operator: `'DW-S70 2026-05-23'`; multi-operator: `'WV_2026-06-10_AA_01'`, date embedded). Hand edits: single-quote the entry and write any apostrophe in it twice (`''`) ([[YAML Schema]] 4.0); pass `stamp_editlog.py` plain text (do not pre-quote). An optional short clause of a few words may follow the date -- narrative belongs in the session log. Deduplicate (never add the session twice). **Do not trim `edit_log` at close; add the line only.** The trim stays off until the trim rule is fixed (old lines move to an archive, never drop) and the script and this skill agree on who trims (DataWizard, 2026-12). The canonical per-file history is this entry's "Files created" / "Files updated" manifest, **required at every close tier**.
 4. Solo projects: for shell files whose sections were edited, bump the shell's `updated` field (no `edit_log` on shells). Never the static 0.2 page.
 
 **Arrays: never pass a bare array.** A passed array replaces the existing one wholesale; scalars (`updated`, `status`) may go through `update_frontmatter` alone. Append via `stamp_editlog.py` (`Seed/Scripts/`) or a raw-tail insert (placement: reference), else re-read the full array immediately before the write and pass it back verbatim with the new entry appended. Verify the entry count did not shrink.
@@ -225,7 +225,7 @@ For each section file created or renamed this session, verify its parent shell c
 
 **Orphan sweep: solo projects with a legacy 0.2 shell only.** With two or more operators a session never adds another session's embed (Registry 40.0). Sweep for orphans from parallel instances -- not only your own files. List every section file in the folder from the last two days (widen it for projects that run fewer, longer sessions, or use "since the last entry visible in the shell"), **excluding in-progress stubs** (name contains "in progress" or frontmatter `status: in-progress` -- deliberately unembedded until close, PI Orientation Step 3 and Step 3 here), and add the embed for any completed entry the shell lacks. Verify against the actual file listing, not from memory. Never edit another instance's entry *content* -- only add its embed. Why: the shell is what orientation reads, so an unembedded entry is never found and the handoff fails silently while the tree looks clean.
 
-Skip the your-own-files check if no section files were created or renamed this session; still run the orphan sweep on a full close where it applies (solo legacy shell).
+Skip the your-own-files check if no section files were created or renamed this session; still run the orphan sweep on a full close where it applies (solo legacy shell), and add its result to the entry in one line (embeds added, or none).
 
 ### Step 3.10: Pending review reports (full closes only)
 

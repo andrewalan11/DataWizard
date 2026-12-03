@@ -3,12 +3,13 @@ title: 'Stub and Collision'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-11-25'
-updated: '2026-12-01'
+updated: '2026-12-03'
 operator: Andrew
 origin: 'DW-S539 2026-11-25 - moved verbatim from session-closer SKILL.md v4.11.7 Step 3 (v4.12.0 size pass)'
 edit_log:
   - 'DW-S539 2026-11-25 - created: moved verbatim from session-closer SKILL.md v4.11.7 Step 3 (v4.12.0 size pass)'
   - 'DW-S564 2026-12-01 - v4.13.0: sub-step 4 static page or legacy shell'
+  - 'DW-S574 2026-12-03 - v4.13.1: sub-step 2 names mv in the device shell beside move_note'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -19,7 +20,7 @@ Detail for session-closer Step 3 (Write the close artifacts). The binding sequen
 
 ## Sub-step 2 - stub ownership, overwrite and rename
 
-2. **If a session stub exists from orientation** (a section file with `status: in-progress` and "in progress" in the filename): **first confirm the stub is yours** -- match its `claim_id` to the one you stamped at orientation (or, if absent, its focus line and `operator`). Never overwrite a parallel instance's in-progress stub (the S178/S179 collision); if it isn't yours, leave it and claim the next available identifier. Once confirmed yours, **the stub becomes the entry -- no delete needed**: overwrite it in place with the full final entry (`write_note`, overwrite mode, complete frontmatter -- overwrite replaces the whole file, which drops `claim_id` and `status: in-progress`; the final entry never carries either, see [[YAML Schema]] Session Log Fields), then rename it to the final title with `move_note`. **Carry the sweep trace forward:** the orientation flag-sweep wrote a one-line compliance trace into the stub (PI Orientation Step 6); keep that line in the final entry (see Output Format) so it survives the overwrite -- a lost trace reads as a broken sweep, not as "nothing was waiting." Solo-operator final name: `99.0 Session 113 - Brief Title.md` (section number as prefix). Multi-operator: `WV_2026-06-10_AA_01 - Brief Title.md` (session ID as prefix). See Session Identifier Format for full details. Nothing links to the stub filename (on a legacy shell the embed is added fresh in step 4; a static page has none), so the rename needs no link repair. If no stub exists (older claim workflow, or the stub was lost), write the new section file with the final title directly.
+2. **If a session stub exists from orientation** (a section file with `status: in-progress` and "in progress" in the filename): **first confirm the stub is yours** -- match its `claim_id` to the one you stamped at orientation (or, if absent, its focus line and `operator`). Never overwrite a parallel instance's in-progress stub (the S178/S179 collision); if it isn't yours, leave it and claim the next available identifier. Once confirmed yours, **the stub becomes the entry -- no delete needed**: overwrite it in place with the full final entry (`write_note`, overwrite mode, complete frontmatter -- overwrite replaces the whole file, which drops `claim_id` and `status: in-progress`; the final entry never carries either, see [[YAML Schema]] Session Log Fields), then rename it to the final title with `move_note` (or `mv` in the device shell). **Carry the sweep trace forward:** the orientation flag-sweep wrote a one-line compliance trace into the stub (PI Orientation Step 6); keep that line in the final entry (see Output Format) so it survives the overwrite -- a lost trace reads as a broken sweep, not as "nothing was waiting." Solo-operator final name: `99.0 Session 113 - Brief Title.md` (section number as prefix). Multi-operator: `WV_2026-06-10_AA_01 - Brief Title.md` (session ID as prefix). See Session Identifier Format for full details. Nothing links to the stub filename (on a legacy shell the embed is added fresh in step 4; a static page has none), so the rename needs no link repair. If no stub exists (older claim workflow, or the stub was lost), write the new section file with the final title directly.
 
 ## Sub-step 3 - rename verification
 

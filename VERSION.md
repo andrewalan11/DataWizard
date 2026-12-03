@@ -1,5 +1,5 @@
 
-seed: 1.16.2
+seed: 1.16.3
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,15 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.3
+
+**Patch release (2026-12-03): session-closer 4.13.1 - five should-fixes from the watched 4.13.0 close and three review fixes; one YAML Schema sentence.** Docs only; no script changes. Shipped in the Seed:
+
+- `Skills/session-closer/` 4.13.1 (was 4.13.0): while a Seed release is staged (pinned hashes) or Seed writes are on hold, Step 3.5 records a tool behavior as a Backlog item to plant once the release lands, and `references/review-reports-and-plants.md` carries the same exception; Step 3 sub-step 2 and `references/stub-and-collision.md` name `mv` in the device shell beside `move_note` for the stub rename; Step 3.9 asks for a one-line orphan-sweep result in the entry; Step 3.8 item 3 keeps one hand-edit clause (single-quote, double any apostrophe) and points to YAML Schema 4.0; the team flag prompt (`references/multi-operator-flags.md`, two or more operators only) asks in chat by default, the picker only when the operator asks; the Step 2.5 edit_log example uses single quotes. `references/changelog.md` holds the story.
+- `Protocols/YAML Schema/4.0`: the edit_log quoting sentence - hand-written entries single-quoted; `stamp_editlog.py` quotes only when YAML needs it.
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. `protocol` stays 1.8. (DataWizard, 2026-12)
 
 ## What's New in 1.16.2
 

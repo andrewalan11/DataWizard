@@ -3,12 +3,13 @@ title: 'Multi-Operator Flags'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-10-18'
-updated: '2026-12-01'
+updated: '2026-12-03'
 operator: Andrew
 origin: 'DW-S422 2026-10-18 - moved verbatim from session-closer SKILL.md v4.10.3'
 edit_log:
   - 'DW-S422 2026-10-18 - created: moved verbatim from session-closer SKILL.md v4.10.3'
   - 'DW-S564 2026-12-01 - v4.13.0: read at Step 0; Shared files at close and Shell embeds at close sections'
+  - 'DW-S574 2026-12-03 - v4.13.1: team flag prompt asks in chat by default, picker only when the operator asks'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -39,9 +40,7 @@ Binding rule (SKILL.md Steps 3 and 3.9): with two or more operators, a session a
 - New synthesis documents, analyses, or research notes
 - Any file that substantially updates a shared canonical doc (design docs, strategy docs, etc.)
 
-**In Cowork (AskUserQuestion available):** Use `AskUserQuestion` with `multiSelect: true` to present candidates as selectable options. Each option's `label` is the file's display name; `description` summarizes what changed this session. Pre-selected items should appear first in the options list with "(Recommended)" appended to the label. This lets the operator click rather than type. If the operator has indicated a preference against AskUserQuestion, fall back to the text-list approach below.
-
-**In Chat or when AskUserQuestion is unavailable:** Ask in prose: "Which of these should be flagged for team attention -- meaning other operators should read it before their next session?" List the candidates with numbered options for easy selection.
+**Ask in chat by default.** Ask in prose: "Which of these should be flagged for team attention -- meaning other operators should read it before their next session?" List the candidates as a numbered list, pre-selected items first with "(recommended)" after the name, each with a few words on what changed this session. Use a multiple-choice picker (`AskUserQuestion`) only when the operator asks for one.
 
 For each file the user selects:
 1. Add `flag: YYYY-MM-DD` (today's date) to its frontmatter
