@@ -2,7 +2,7 @@
 title: Harvest Workflow Guide
 type: guide
 created: '2026-04-25'
-updated: '2026-12-02'
+updated: '2026-12-03'
 operator: Andrew
 status: active
 edit_log:
@@ -16,6 +16,7 @@ edit_log:
   - 'DW-S470 2026-11-06 - Fathom Meeting Index reference removed (index archived); speaker-label slip line; multi-project sources close per-project harvest_log lines (D168)'
   - 'DW-S567 2026-12-02 - Step 3 writes to the session entry, not 0.2 (D195)'
   - 'DW-S568 2026-12-02 - Seed 1.16.1: new check 4 (meeting recorders - Fathom stops when its recorder leaves); Fireflies label drift on rejoin (Weave)'
+  - 'DW-S571 2026-12-03 - Seed 1.16.2: check 4 - Fireflies shared page signed out holds only the start (Weave)'
 tags:
   - protocol
   - harvesting
@@ -74,6 +75,7 @@ For transcripts, look for `segmented: true` in YAML. If missing, the transcript 
 A meeting recorder can miss part of a call. Before you harvest, check that the recording runs to the end of the call.
 
 - **Fathom stops when its recorder leaves.** A Fathom recording ends when the person who recorded it drops off the call (here: they rejoined from a phone). The rest of the call is not in Fathom. Look for another bot's recording of the same call (Fireflies or similar). (Weave, 2026-11)
+- **A Fireflies shared page read signed out holds only the start of the call.** The operator opens it signed in, and the agent reads that page: Chrome MCP and Web Tool Behaviors, 2.0, rung 19. (Weave, 2026-11)
 
 ## During the Harvest
 

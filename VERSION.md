@@ -1,5 +1,5 @@
 
-seed: 1.16.1
+seed: 1.16.2
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,30 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.2
+
+**Patch release (2026-12-03): the tool-behavior pass, the Fireflies read, three published-page behaviors, and two YAML Schema lines.** Docs only; no script changes. Shipped in the Seed:
+
+- `Guides/Chrome MCP and Web Tool Behaviors/2.0`: new rung 19 - a Fireflies shared transcript, read from the page the operator opened signed in.
+- `Guides/Chrome MCP and Web Tool Behaviors/4.0`: WebFetch refuses Fireflies pages; the read is in rung 19.
+- `Guides/Harvest Workflow Guide.md`: check 4 gains the Fireflies line (signed out, the shared page holds only the start of the call).
+- `Guides/Published Artifacts and ArtifactData Behaviors/1.0`: a `publish_files` republish on the same slug keeps the declared capabilities.
+- `Guides/Published Artifacts and ArtifactData Behaviors/2.0`: write nothing to the store before the first server snapshot; the artifact frame refuses `<a download>` and script downloads.
+- `Guides/Cowork Build Environment/5.0`: the cloud agent proxy masks 64-character hex strings (sha256) in fetched bodies.
+- `Guides/Cowork Build Environment/8.1`: more tools that delete as a side effect (pip, `venv --clear`, tar symlinks); the device shell's own `TMPDIR` is on the session disk.
+- `Guides/Cowork Build Environment/8.2`: one scratch subfolder per parallel sub-agent; a tool that asks for approval on each call fails inside a sub-agent; verify a sub-agent's file by listing it from the shell.
+- `Guides/Cowork Build Environment/8.3`: the harness can say the bridge tools are gone while a loaded tool still runs; a copy of a repository with `.git` can drop the bridge.
+- `Guides/Cowork Build Environment/9.0`: a test that compares exact layout with a recording is tied to the recording machine.
+- `Guides/Cowork Build Environment/11.0`: a private repository attach passed after an explicit yes; a push against the operator's chosen option is refused; a git bundle fallback; `gh pr create` and the REST form; a git worktree for a second builder.
+- `Guides/Git Guide/2.0`: a working folder that holds private data - copy the code into a new repository.
+- `Guides/Git Guide/10.0`: before the first commit of code that handled private data - read README and CHANGELOG in full; prove the privacy check with planted leaks.
+- `Guides/MCP Reliability and Write Verification/9.0`: repair of a broken frontmatter block has the same shape as a backfill.
+- `Guides/MCP Reliability and Write Verification/12.0`: `search_notes` with a wrong-case path prefix returns nothing and no error.
+- `Protocols/Conventions Registry/28.0`: harvest point ids - scan every transcript's `point_id_prefix` in the vault before you take a date letter.
+- `Protocols/YAML Schema/4.0`: `ai-generated` on AI-written tool evaluation notes and entity cores (not person cores; new notes only); write an apostrophe twice in a quoted edit_log entry.
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. `protocol` stays 1.8: the new lines add rules for new notes and new work, and nothing that exists has to change. (DataWizard, 2026-12)
 
 ## What's New in 1.16.1
 
