@@ -1,5 +1,5 @@
 
-seed: 1.16.3
+seed: 1.16.4
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,14 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.4
+
+**Patch release (2026-12-04): session-closer 4.14.0 - a moves-only size pass, a Step 0 branch table and a closer trace line.** Docs only; no script changes. Shipped in the Seed:
+
+- `Skills/session-closer/` 4.14.0 (was 4.13.1): 16 rows moved word for word into reference files, including the new `references/harvest-close.md`. 9 rationale stories moved to `references/changelog.md`. 8 pointer lines stand where moved text was. Step 0 gains a branch table. A closer trace line is written last, on both tiers; `references/output-format.md` carries a trace placeholder.
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. `protocol` stays 1.8. (DataWizard, 2026-12)
 
 ## What's New in 1.16.3
 

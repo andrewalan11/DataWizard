@@ -3,11 +3,12 @@ title: 'Close-out Chat'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-12-01'
-updated: '2026-12-01'
+updated: '2026-12-04'
 operator: Andrew
 origin: 'DW-S552 2026-12-01 - created: Step 4.5 starter prompt detail (v4.12.1)'
 edit_log:
   - 'DW-S552 2026-12-01 - created: Step 4.5 starter prompt detail (v4.12.1)'
+  - 'DW-S581 2026-12-04 - v4.14.0: Step 4.5 Next up and Suggested model bullets and three sentences moved in verbatim from SKILL.md v4.13.1 (new last section)'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -71,3 +72,12 @@ Thread name:
 ```
 √ PROJ S123 - brief description
 ```
+
+## Moved from SKILL.md Step 4.5 (v4.14.0)
+
+- **Next up:** one line naming the single most valuable thing to pick up next session. Pull it from "What's next" Priority 1 -- the specific task with its key file path, not a vague topic. (Leave it out when the starter prompt shows; the prompt carries the task.)
+- **Suggested model:** name the model tier that best fits that task, with a 3-5 word reason, per the Conventions Registry's Model routing entry - the single home for the heuristic. Keep it tier-generic rather than pinning a version, which goes stale.
+
+No opener key: no prompt. One source: recap, model line and prompt all come from Priority 1.
+
+Keep it tight: it is the last thing the user reads before the thread name -- "here's where to restart and what to run it on."

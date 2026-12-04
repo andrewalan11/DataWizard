@@ -3,7 +3,7 @@ title: 'Output Format and Templates'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-10-18'
-updated: '2026-12-01'
+updated: '2026-12-04'
 operator: Andrew
 origin: 'DW-S422 2026-10-18 - moved verbatim from session-closer SKILL.md v4.10.3'
 edit_log:
@@ -12,6 +12,7 @@ edit_log:
   - 'DW-S446 2026-10-31 - Seed error-check fixes: trace link, origin and edit_log'
   - 'DW-S552 2026-12-01 - v4.12.1: legacy roster pointer goes straight to no-ledger-roster.md'
   - 'DW-S564 2026-12-01 - v4.13.0: solo example path fixed; closed field in both templates; solo section unquoted; static 0.2 page line'
+  - 'DW-S581 2026-12-04 - v4.14.0: closer trace line placeholder added to the content structure (SKILL.md Step 4)'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -65,6 +66,8 @@ The 0.2 page is not edited at close when it is static (SKILL.md Step 3, sub-step
 ## WV_2026-06-10_AA_01: Brief Title              ← multi-operator
 
 *Orientation sweep trace (carried verbatim from the claim stub, PI Orientation Step 6; format: [[Orientation Flag Sweep - Query Spec]], "The compliance trace"). A missing line means the sweep did not run -- do not omit it.*
+
+*Closer trace line (the last vault write of the close, SKILL.md Step 4): `closer [<version>]: <tier> | branches: <each yes, or none> | refs read: <files actually read>`. A missing line means the close skipped it.*
 
 ### What happened
 

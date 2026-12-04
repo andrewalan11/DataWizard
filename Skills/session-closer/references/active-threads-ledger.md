@@ -3,11 +3,12 @@ title: 'Active Threads Ledger'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-11-25'
-updated: '2026-11-25'
+updated: '2026-12-04'
 operator: Andrew
 origin: 'DW-S539 2026-11-25 - moved verbatim from session-closer SKILL.md v4.11.7 Step 2.6 (v4.12.0 size pass)'
 edit_log:
   - 'DW-S539 2026-11-25 - created: moved verbatim from session-closer SKILL.md v4.11.7 Step 2.6 (v4.12.0 size pass)'
+  - 'DW-S581 2026-12-04 - v4.14.0: Step 2.6 next: owed-list detail moved in verbatim from SKILL.md v4.13.1 (new last section)'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -28,3 +29,7 @@ If the project maintains an **Active Threads ledger** -- a vantage-independent r
 Patch in place and verify each change landed (Working Rule 5). The ledger lists **all** open arcs regardless of this session's focus -- do **not** deduplicate it against "What's next" (that vantage-dependence is the carry-forward flicker the ledger fixes; D105). In the session-log entry, the roster is replaced by a one-line pointer (see Output Format).
 
 A project's ledger may itself be sectioned (a shell of per-arc `![[embed]]` files): then each arc's block is its own section file - patch that file directly, and add or remove embed lines in the shell only when an arc opens or resolves.
+
+## Moved from SKILL.md Step 2.6 (v4.14.0)
+
+one short line per item the arc still owes, current state only, not a story of this session; an owed item stays until it is done or has its own tracking line - work on one item does not push the others off (schema: Conventions Registry, "Active Threads ledger row schema").

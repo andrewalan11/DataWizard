@@ -7,16 +7,15 @@ description: >-
   pick up where we left off' in a new thread and there's no log entry for the
   previous session.
 type: skill
-updated: '2026-12-03'
+updated: '2026-12-04'
 origin: 'DW-S158 2026-06-08 - backfilled from the earliest edit_log entry (D127)'
-version: '4.13.1'
+version: '4.14.0'
 edit_log:
   - 'DW-S564 2026-12-01 - v4.13.0: static 0.2 page or legacy shell; closed in UTC; keep the claimed number; multi-operator rules in references/multi-operator-flags.md (read at Step 0); apostrophe fix'
   - 'DW-S552 2026-12-01 - v4.12.1: conditional reads at Steps 2.6 and 3.14; Step 3.8 no trim at close; Step 4.5 starter prompt (references/close-out-chat.md); wording nits'
-  - 'DW-S539 2026-11-25 - review fixes and operator tier rulings (Step 0 table, Step 1 both tiers, Step 3 amend reminder, Step 4 lite clause; review 2: Step 0 row 3.12)'
-  - 'DW-S539 2026-11-25 - v4.12.0: size pass - detail moved to references (stub-and-collision, active-threads-ledger, common-mistakes, board-at-close, metadata-and-links, review-reports-and-plants, infrastructure-at-close); Step 0 tier table'
   - 'DW-S564 2026-12-01 - review fixes'
   - 'DW-S574 2026-12-03 - v4.13.1: approved should-fixes (Backlog item while a release is staged, mv, orphan sweep result, edit_log quoting pointer, flag prompt in chat)'
+  - 'DW-S581 2026-12-04 - v4.14.0 moves-only pass (Rule Map DW-S578 rev 1): 16 rows to references, 9 stories to changelog, Step 0 branch table and closer trace line added'
 ---
 
 # Session Closer Skill
@@ -80,6 +79,25 @@ When in doubt, go full. State the chosen tier in one line before proceeding (e.g
 
 **Two or more operators (0.0 lists them): read `references/multi-operator-flags.md` now** (Steps 3.8, 3.9, 3.12, 3.13, 4). **0.2 page form:** `log_view: folder` in its frontmatter = static page; no field = legacy shell (the default).
 
+**Branch check (both tiers).** Check each fact from the session's own record; each yes adds its file (in `references/`), read at the step named.
+
+| Fact | File | Step |
+|---|---|---|
+| always | `output-format`, `common-mistakes` | 2 |
+| always | `stub-and-collision` | 3 |
+| always | `metadata-and-links` | 3.8 |
+| 0.0 lists two or more operators | `multi-operator-flags` | 0 (now) |
+| harvest work done | `harvest-close` | 2; 3.7 |
+| an arc touched, opened or resolved | `active-threads-ledger` | 2.6 |
+| no Active Threads ledger | `no-ledger-roster` | 2.6 |
+| a tool-behavior learning, or insight-capture ran | `review-reports-and-plants` | 3.5 |
+| a full close | `review-reports-and-plants` | 3.10 |
+| an outbound item filed, a claim held, a change another project depends on, or another write outside this project (anything else) | `board-at-close` | 3.14 |
+| a gate reached verified-live | `infrastructure-at-close` | 4 |
+| backlog cleanup or periodic triage | `action-items-triage` | 4 |
+| work continues | `close-out-chat` | 4.5 |
+| frontmatter `stream: side-quest` | none (Step 2.6 line) | 2.6 |
+
 ### Step 1: Review the session
 
 Scan the conversation for:
@@ -88,17 +106,17 @@ Scan the conversation for:
 - Any problems encountered and how they were resolved
 - Patterns discovered, assumptions confirmed or invalidated, tool behaviors learned
 
-**Cross-cutting synthesis first (both tiers).** If this session involved multi-item analysis (research batches, triage passes, cross-doc comparisons), have the cross-cutting findings been captured? If the thinking hasn't been written down yet (as an integration memo, design doc update, or explicit "Learnings" entry), capture it now -- before the session log, not after. Rationale: synthesis degrades across context boundaries but mechanical execution doesn't -- synthesis and cross-item pattern recognition are the first capabilities to degrade as a context window fills, while tool use and file operations are the last; capturing the thinking before the mechanical close steps protects the part that is most at risk.
+**Cross-cutting synthesis first (both tiers).** If this session involved multi-item analysis (research batches, triage passes, cross-doc comparisons), have the cross-cutting findings been captured? If the thinking hasn't been written down yet (as an integration memo, design doc update, or explicit "Learnings" entry), capture it now -- before the session log, not after.
 
 ### Step 2: Draft the session log entry
 
 Write the close artifacts directly to the vault -- no pre-write approval gate for routine closes. The chat deliverable is exactly two things: the **files touched** (created / updated / moved) and **What's next**; log-entry composition, frontmatter stamping, edit_logs and ledger updates happen in the vault, not in chat.
 
-**Always stop and ask before writing judgment-class items:** a Decision Log entry or a change note to one (it guides future sessions), a status change on someone else's work (you speak for another operator), or a claim about what a third party said (misattribution risk). The gate sits only where a write is irreversible or speaks for others; a blanket gate everyone silently skips erodes the rules that matter (ceremony diet, S196). Scope: the close ceremony only -- the PI Working Rules (share plan first, show edits) still govern live working sessions. When proposing a Decision Log entry, ask the operator: Binding or Working approach (optional; Conventions Registry 13.0).
+**Always stop and ask before writing judgment-class items:** a Decision Log entry or a change note to one (it guides future sessions), a status change on someone else's work (you speak for another operator), or a claim about what a third party said (misattribution risk). Scope: the close ceremony only -- the PI Working Rules (share plan first, show edits) still govern live working sessions. When proposing a Decision Log entry, ask the operator: Binding or Working approach (optional; Conventions Registry 13.0).
 
 **A proposed Decision Log entry is written down before close.** When a Decision Log entry still waits for approval at close, write its proposed text into the session entry (a "Proposed decision" block) or into a working doc the entry links, so the next session can approve it as written. Text shown only in chat is gone when the thread ends. (Community Stack, 2026-10)
 
-> **Harvest sessions:** the end-of-harvest checklist (which includes a session log update) may already have written part of the entry. Check before drafting; if so, add Learnings and What's Next to the existing entry rather than writing a full one.
+> **Harvest sessions:** check for a partly written entry first: read `references/harvest-close.md` now.
 
 Read `references/output-format.md` now for the entry templates, and `references/common-mistakes.md` now, before drafting. The What's next template opens with the landing check: run the Step 4 landing rule (re-read the previous What's next) before you draft, so the check is written with the entry, not patched in after.
 
@@ -127,7 +145,7 @@ Every close maintains the roster of open parallel arcs somewhere. There are exac
 - **(a) The project has an Active Threads ledger** -- a vantage-independent roster of open parallel arcs kept as its own file (DataWizard: `{home}/_Sections - {Project}/Active Threads - {Project}.md`, embedded in the `0.5` action-items shell). Maintain it **in place**: patch touched, resolved and new arcs; never regenerate it from scratch; never write the roster into the session-log entry (the entry carries a one-line pointer, see Output Format). When an arc was touched, opened or resolved this session, read `references/active-threads-ledger.md` for the per-arc procedure.
 - **(b) No ledger exists** -- you MUST maintain the legacy in-entry roster inside the session-log entry. Read `references/no-ledger-roster.md` now. Detecting that no ledger exists selects mode (b); it does not discharge the roster obligation. (Field failure, 2026-07, multi-operator project.)
 
-**`next:` is the owed list:** one short line per item the arc still owes, current state only, not a story of this session; an owed item stays until it is done or has its own tracking line - work on one item does not push the others off (schema: Conventions Registry, "Active Threads ledger row schema"). The ledger lists **all** open arcs regardless of this session's focus -- do **not** deduplicate it against "What's next" (D105). Verify each patch landed (Working Rule 5).
+**`next:` is the owed list:** when an arc was touched, read `references/active-threads-ledger.md` now. The ledger lists **all** open arcs regardless of this session's focus -- do **not** deduplicate it against "What's next" (D105). Verify each patch landed (Working Rule 5).
 
 **Standing proposals: check before carrying, strike on resolution.** A line that recurs across handoffs ("consider building skill X", "the Y refresh is still pending") is not evidence that anything happened - it is evidence that each closer copied it from the last one. Before carrying such a line forward, check whether it has resolved (a skill built, a report reviewed, a gate cleared); when it has, strike it explicitly in this entry rather than letting it drop silently, so the next reader knows it ended rather than wondering if it was lost. (DataWizard, 2026-08)
 
@@ -154,7 +172,7 @@ A collision found after writing: renumber *your own* file only, never anyone els
 
 > **Header variant.** A `### Findings` header (with inline `finding:` / `pattern-discovered:` tags) is learnings-equivalent: triage those items the same way (downstream meta-learning scans do too). Prefer `### Learnings` for new entries, but don't rewrite an inherited `### Findings` entry just to rename the header.
 
-The session log is a handoff document, not a knowledge store: future instances read the last 2-3 entries for orientation, then work from design docs and skills, so detailed findings, patterns, tool evaluations and architectural implications belong where they will meet them during task-specific work. A finding that exists only in the session log will likely be missed. For each finding, decision, or detailed context that emerged during the session, ask "would a future instance working on [relevant topic] find this in the doc they'd naturally read?" and classify it:
+For each finding, decision, or detailed context that emerged during the session, ask "would a future instance working on [relevant topic] find this in the doc they'd naturally read?" and classify it:
 
 - **Session-log-only**: Routine or one-off (e.g., "tool X was slow today," "retried three times before patch landed"). No further planting needed.
 - **Design-doc**: Technical finding that future task-specific work needs: plant it in the specific target doc (e.g. a build edge case goes in the relevant design doc, not just the session log).
@@ -162,17 +180,17 @@ The session log is a handoff document, not a knowledge store: future instances r
 - **Protocol-update**: Convention change that affects all projects. Handled by Step 3.6 (convention-change check) -- flag it there if not already caught.
 - **Environment / tool-behavior**: a platform, MCP, sandbox, git, or shell gotcha. Never session-log-only. When the session produced one, read `references/review-reports-and-plants.md` now (cluster members, close-the-source detail), then plant each one now in the **Platform and Environment Behaviors** cluster, in the guide it fits, one line with `(project, YYYY-MM)` provenance; while a Seed release is staged (pinned hashes) or Seed writes are on hold, record it as a Backlog item to plant once the release lands. **When the behavior came from another project** (an exchange note or a board ask), close the source note and its board ask in the same pass as the plant. (DataWizard, 2026-10)
 
-**Insight-capture awareness.** If the insight-capture skill ran mid-session, start from its report of what was planted where and verify nothing new surfaced since, rather than a from-scratch triage. Otherwise do the full triage.
+**Insight-capture awareness.** Read `references/review-reports-and-plants.md` now when the insight-capture skill ran.
 
 **Planting verification.** For each design-doc or skill-update learning, confirm the patch actually landed in the target before closing (not "did you think about it"). If not, plant it now or add a specific action item with the target file path.
 
-**Tracking-claim verification.** Check tracking claims the same way. Every "tracked in", "queued in", "folded into" or "see `<list>`" claim in the entry (Learnings, What's next, the landing check) must resolve to a line that exists on disk now. Re-read the target file, find the line, and quote its bold title, id or first few words in the entry. If the line is not there, write it now or remove the claim. A claim written from memory is the worst leak: the log says the item is safe when no list holds it. (DataWizard, 2026-10)
+**Tracking-claim verification.** Check tracking claims the same way. Every "tracked in", "queued in", "folded into" or "see `<list>`" claim in the entry (Learnings, What's next, the landing check) must resolve to a line that exists on disk now. Re-read the target file, find the line, and quote its bold title, id or first few words in the entry. If the line is not there, write it now or remove the claim. (DataWizard, 2026-10)
 
 **Backlinks.** In Learnings, note where each planted learning went (e.g., "See Editorial Technical Notes > Frame Rate section for full detail"), so the log is a discovery record pointing to where the substance lives.
 
 This is not optional. Do not ask the user -- run the triage yourself. If everything has been transferred, move on silently.
 
-> **Harvest sessions:** the whole session is knowledge transfer (every chunk writes findings into destination documents), so it is knowledge-transfer-complete in a way design or build sessions aren't. Still run the triage: verify nothing remains only in chat.
+> **Harvest sessions:** still run the triage (`references/harvest-close.md`, read at Step 2).
 
 ### Step 3.6: Convention-change check
 
@@ -184,13 +202,9 @@ If yes, do one of:
 
 If a Decision Log entry was written this session, verify its `Protocol updated:` flag is accurate.
 
-This step catches drift at the source (the _ prefix migration, S58-S63).
-
 ### Step 3.7: Residual value check (harvest sessions)
 
-**For sessions that included harvest work**, re-scan each harvest source before closing for remaining value: threads deprioritized in the main pass, tangential insights, content for a different project than the primary target, novel language or framings not yet flagged as lexicon candidates, and tensions or disagreements you may have flattened. If you find more, do another harvest pass before the infrastructure updates.
-
-This is not optional: instances consistently underestimate residual value on first pass. Step 3.5 asks whether findings got planted in the right docs; this step asks whether you got everything out of the source.
+**Harvest sessions:** run it now; it is not optional. Read `references/harvest-close.md` now.
 
 > **Non-harvest sessions:** Skip this step entirely.
 
@@ -229,7 +243,7 @@ Skip the your-own-files check if no section files were created or renamed this s
 
 ### Step 3.10: Pending review reports (full closes only)
 
-The session-closer does **not** compute review staleness or nudge on session/day thresholds: detecting that a health audit, meta-learning review, or Content Interests refresh is due, and running the scan that produces its report, is the scheduled review automation's job (**Review Automation** guide). This step only surfaces reports already waiting. None of it blocks close.
+This step only surfaces reports already waiting. None of it blocks close.
 
 Read `references/review-reports-and-plants.md` now for the folder paths and the four report filename patterns. List the project's Learning Reports folder (canonical location: the Review Automation guide's "Report locations" section). For any report file with `status: pending-review`, add one line to "What's next":
 
@@ -246,7 +260,7 @@ For each file in the "Files updated" and "Files created" lists, check its size (
 - **At or over 50 KB** (the hard limit) and not yet sectioned or continued: add an action item: "Section [filename] -- currently [size], over the MCP read limit (Registry 7.0)."
 - **An append target at or over 30 KB** (the soft size; the shell's grow line names the target, else the group's last embed): add an action item: "Start the continuation of [filename] -- [size], over the soft size (Registry 7.0)." The continuation itself is started at the beginning of a working session, never during a close.
 
-This catches growth before overflow. A lint size check is planned to take this step over; until it lands, check by hand.
+A lint size check is planned to take this step over; until it lands, check by hand.
 
 ### Step 3.12: Operator field and team flag prompt
 
@@ -254,9 +268,9 @@ This catches growth before overflow. A lint size check is planned to take this s
 - The session log section file (always)
 - Any content documents created or substantially updated this session
 
-Use the human operator's first name (e.g. `Operator-A`, `Operator-B`, `Operator-C`). This field powers the "Recent Team Activity" section of the team dashboard and makes authorship queryable via Bases/Dataview.
+Use the human operator's first name (e.g. `Operator-A`, `Operator-B`, `Operator-C`).
 
-**Multi-operator projects:** use `references/multi-operator-flags.md` (read at Step 0) for the team flag prompt, the read/dismiss steps, and the flag expiry pass (Step 3.13). **Solo operators** (Steps 3.12-3.13): apply the `operator` field as usual and skip the team flag prompt, team read tracking and the flag expiry pass -- there are no other operators to notify. The field is still useful if the project gains team members later.
+**Multi-operator projects:** use `references/multi-operator-flags.md` (read at Step 0) for the team flag prompt, the read/dismiss steps, and the flag expiry pass (Step 3.13). **Solo operators** (Steps 3.12-3.13): apply the `operator` field as usual and skip the team flag prompt, team read tracking and the flag expiry pass -- there are no other operators to notify.
 
 ### Step 3.13: Flag expiry pass (multi-operator projects only, full closes)
 
@@ -271,12 +285,8 @@ Answer one question from the session's own history: **did this session create or
 - **Yes, a hub-project session edited a solo project's files (Registry 15.0 exception)** -- list each file in the session log; check the pre-edit copy and the edit_log line.
 - **Yes, anything else** -- read `references/board-at-close.md` now (anything-else section), then surface it to the operator before the log is finalized: name each file and say plainly that another project's canon was touched (Conventions Registry, "Cross-project canon write gate"). With the operator, either revert/move the change into a proposal at the owning project's intake, or record the operator's explicit acceptance in this log AND leave a note in the owning project's intake. Never close silently over a cross-project canon write.
 
-The offending session is the only place with perfect knowledge of what it wrote; target-side detection (lint) is the backstop, not the primary. (DataWizard, 2026-09)
-
 **Board (all projects, all tiers).** Rule, commands and status words: Conventions Registry, "Coordination board" (asks are posted at write time; this is the backstop).
-- Every outbound item filed this session (exchange note or feature request to another project) has an ask row: verify, and post only the missing ones. Release every claim this session holds. Record the ids in the session log.
-- Did this session change something another project depends on, without asking it to act? Then post an ask with `intent: awareness`. Tool-behavior notes the receiving project will plant are ordinary asks (`intent: action`, the default).
-- How to post and release (Mac-side / Claude Code script, or the Cowork hand path): when the session filed an outbound item, holds a claim, or must post an awareness ask, read `references/board-at-close.md`.
+- Every outbound item has an ask row (post only the missing ones); release every claim this session holds; record the ids in the session log; post an `intent: awareness` ask for a change another project depends on. Read `references/board-at-close.md` now when the session filed an outbound item, holds a claim, or changed something another project depends on.
 
 ### Step 4: Update related infrastructure files
 
@@ -292,7 +302,7 @@ Check whether the session produced work that belongs in other files:
 
   Still check off completed items and add new ones. When the backlog needs cleanup, see `references/action-items-triage.md`. (DataWizard, 2026-10)
 - **Decision log**: If decisions were made during the session (agreements, vision refinements, commitments, technical choices, scope changes), they belong as separate numbered entries in the Decision Log. Note them in "What happened" and point to the Decision Log entry; the session log references them but doesn't replace them.
-- **Harvest log**: If harvesting was done during the session, verify the Harvest Log was updated as part of the harvest checklist (source, destinations, and agent; the source YAML is updated as part of the same checklist). If not, update `0.4 Harvest Log - [Project].md` now.
+- **Harvest log**: harvest sessions: verify it (`references/harvest-close.md`, read at Step 2).
 - **Tool inventory** (projects that keep one in their 0.6 Registry; lite: Step 0): add or update a tool's row when the session *designed* it (a design doc now exists), *built* it (code now exists), or brought it *live*. A designed-but-unbuilt tool is inventoried too. Why: the bold paragraph "Check the tool inventory before designing a tool" in `Seed/Guides/Working Principles.md`.
 - **Operator Gate Queue** (projects that keep one; lite: Step 0): a gate row for anything built or decided but not verified-live where production reads it, only when the actor is specific (operator-native, or a named person). Work waiting on another project's session is a board ask; work any future session can pick up stays in the action items. Not verified live = `unverified`, never pending-success. A gate that reached verified-live this session gets the exit ceremony: read `references/infrastructure-at-close.md` now (rule: Conventions Registry, "Operator Gate Queue").
 
@@ -300,15 +310,14 @@ Write the changes directly. Exception: a Decision Log entry is judgment-class --
 
 Periodic full triage (every ~30 sessions): `references/action-items-triage.md`.
 
+**Closer trace line (both tiers, every close).** This is the last vault write of the close, after all other Step 4 work: add one line to the entry, under the orientation sweep trace: `closer [<version>]: <tier> | branches: <each yes, or none> | refs read: <files actually read>`. `branches`: each yes row of the Step 0 branch check except the `always` rows, in the words of the fact that is true (e.g. `a claim held`). Leave out `close-out-chat` (Step 4.5, chat only). A missing or short line shows a skipped read.
+
 ### Step 4.5: Next-session recap, suggested model and starter prompt
 
 Just before suggesting the thread name, give a brief, action-oriented recap -- never a generic "nice work, see you next time." One or two sentences at most, spoken in chat only (not written to the vault):
 
-- **Next up:** one line naming the single most valuable thing to pick up next session. Pull it from "What's next" Priority 1 -- the specific task with its key file path, not a vague topic. (Leave it out when the starter prompt shows; the prompt carries the task.)
-- **Suggested model:** name the model tier that best fits that task, with a 3-5 word reason, per the Conventions Registry's Model routing entry - the single home for the heuristic. Keep it tier-generic rather than pinning a version, which goes stale.
-- **Starter prompt:** when work continues, read `references/close-out-chat.md` and give a labelled copy-box prompt after the model line, built from the operator's Vault Config opener keys plus 1-2 task lines that point to Priority 1. No opener key: no prompt. Skip the whole step when the work is finished, the close is unattended, or there is no Priority 1. One source: recap, model line and prompt all come from Priority 1. (DataWizard, 2026-12)
-
-Keep it tight: it is the last thing the user reads before the thread name -- "here's where to restart and what to run it on."
+- **Next up** and **Suggested model:** read `references/close-out-chat.md` now.
+- **Starter prompt:** when work continues, read `references/close-out-chat.md` and give a labelled copy-box prompt after the model line, built from the operator's Vault Config opener keys plus 1-2 task lines that point to Priority 1. Skip the whole step when the work is finished, the close is unattended, or there is no Priority 1. (DataWizard, 2026-12)
 
 ### Step 5: Suggest final thread name
 
