@@ -3,7 +3,7 @@ title: Cowork Scheduled Tasks
 type: guide
 scope: seed
 created: '2026-06-15'
-updated: '2026-11-19'
+updated: '2026-12-07'
 operator: Andrew
 edit_log:
   - 'DW-S479 2026-11-08 - classifier blocks disabling a task; audit tasks of quiet projects'
@@ -27,6 +27,7 @@ edit_log:
   - 'DW-S502 2026-11-11 - launchd protected-folder bullet extended (isdir passes, first open fails Errno 1; Terminal inherits access; only Full Disk Access); create_trigger takes no model choice'
   - 'DW-S502 2026-11-11 - review fixes: create_trigger: how to give a task a second model is not known yet'
   - 'DW-S523 2026-11-19 - device-bound task: model change refused, prompt edit accepted'
+  - 'DW-S612 2026-12-07 - Seed 1.16.5: update call cannot change a task''s folders'
 ---
 
 # Cowork Scheduled Tasks
@@ -71,6 +72,7 @@ A task that runs without a human in the loop needs all of:
 - **Scheduled tasks are account-level, not per-project.** `list_triggers`, `update_trigger` and `delete_trigger` see and edit every task on the account, across all projects. Filter by name or prompt before acting; never delete or disable a task by its position in the list. (DataWizard, 2026-10)
 - **`update_trigger` with a new prompt on a computer-bound task re-signs the prompt through the desktop app and needs the linked computer online.** Send schedule, name and enabled changes in a promptless call - those apply immediately without the computer. Change the prompt only while the computer is linked. (DataWizard, 2026-10)
 - **A device-bound task accepts prompt edits from a session but refuses a model change.** `update_trigger` failed with "model cannot be patched directly on a device-bound routine". Change the model in the desktop app. Seen once. (DataWizard, 2026-11)
+- **The update call cannot change a task's folders.** To give an existing task more folders, add an optional last step to its prompt that asks for them, or make a new task. (Prompt changes: see the bullet above.) (DataWizard, 2026-12)
 - **`list_triggers` returns every task's full prompt inline** - enough to overflow the tool-result cap on an account with many tasks. Query the saved tool-result file with `jq` or Python instead of reading it inline. (DataWizard, 2026-10)
 - **A task created with `requires_local_device` binds to that computer at creation and defaults to `permission_mode: auto`** (the create result says so). Decide at creation whether the task needs the computer; for what happens when it is absent at fire time, see Other known failure modes. (Holonic Canvas, 2026-10)
 - **A task created without `folders` gets no folders, even when the creating conversation has folders connected.** The create result shows `folders_state: FOLDERS_STATE_NONE`; the run can still reach the vault through the Obsidian MCP, but a file write to another folder (`device_commit_files`, the device shell) has no target. Pass `folders` explicitly at creation (with `requires_local_device`) and check the result says `FOLDERS_STATE_PRESENT`. (DataWizard, 2026-10)

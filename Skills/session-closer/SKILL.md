@@ -9,18 +9,18 @@ description: >-
 type: skill
 updated: '2026-12-04'
 origin: 'DW-S158 2026-06-08 - backfilled from the earliest edit_log entry (D127)'
-version: '4.14.0'
+version: '4.14.1'
 edit_log:
-  - 'DW-S564 2026-12-01 - v4.13.0: static 0.2 page or legacy shell; closed in UTC; keep the claimed number; multi-operator rules in references/multi-operator-flags.md (read at Step 0); apostrophe fix'
   - 'DW-S552 2026-12-01 - v4.12.1: conditional reads at Steps 2.6 and 3.14; Step 3.8 no trim at close; Step 4.5 starter prompt (references/close-out-chat.md); wording nits'
   - 'DW-S564 2026-12-01 - review fixes'
   - 'DW-S574 2026-12-03 - v4.13.1: approved should-fixes (Backlog item while a release is staged, mv, orphan sweep result, edit_log quoting pointer, flag prompt in chat)'
   - 'DW-S581 2026-12-04 - v4.14.0 moves-only pass (Rule Map DW-S578 rev 1): 16 rows to references, 9 stories to changelog, Step 0 branch table and closer trace line added'
+  - 'DW-S587 2026-12-04 - v4.14.1: flag expiry pass always runs at a full multi-operator close (scan always, the operator chooses, flag expiry: result line); lite branch rule; intro softened'
 ---
 
 # Session Closer Skill
 
-Reference files sit in `references/` beside this file. Read one only when a step says so - the binding rule is always stated here, the reference holds the procedure. Claude Code / Sidecar: use the relative path. Cowork (Obsidian MCP): `_DataWizard/Seed/Skills/session-closer/references/<file>.md`. Version history: `references/changelog.md` (not read at close).
+Reference files sit in `references/` beside this file. Read one only when a step says so - most binding rules are stated here, and the reference holds the procedure; where a step sends you to a reference for a rule, that rule binds too. Claude Code / Sidecar: use the relative path. Cowork (Obsidian MCP): `_DataWizard/Seed/Skills/session-closer/references/<file>.md`. Version history: `references/changelog.md` (not read at close).
 
 ## Overview
 
@@ -71,8 +71,8 @@ Pick **lite** or **full**, and state which you chose (D98). **Lite** is for sess
 | 3.6, 3.10, 3.11 | skip | yes |
 | 3.7 Residual value (harvest) | skip | yes, harvest sessions only |
 | 3.9 Section-shell sync | yes | yes; orphan sweep only on a solo legacy shell |
-| 3.12 Operator field / team flag prompt | operator field only | yes (team flag prompt: multi-operator only) |
-| 3.13 Flag expiry pass | skip | yes, multi-operator only |
+| 3.12 Operator field / team flag prompt | operator field only | yes (team flag prompt: multi-operator only; a project or operator rule can turn it off) |
+| 3.13 Flag expiry pass | skip | yes, multi-operator only; no rule turns it off (Step 3.13) |
 | 4 Infrastructure files | the landing rule (required); you may check off an action item you completed; tool inventory and gate queue only if the session designed, built, brought live or decided something they cover (usually then a full close) | yes |
 
 When in doubt, go full. State the chosen tier in one line before proceeding (e.g. "Closing S196 as a full close -- touched the closer skill plus several infra files").
@@ -90,13 +90,15 @@ When in doubt, go full. State the chosen tier in one line before proceeding (e.g
 | harvest work done | `harvest-close` | 2; 3.7 |
 | an arc touched, opened or resolved | `active-threads-ledger` | 2.6 |
 | no Active Threads ledger | `no-ledger-roster` | 2.6 |
-| a tool-behavior learning, or insight-capture ran | `review-reports-and-plants` | 3.5 |
+| a tool-behavior learning, or insight-capture ran (full close only) | `review-reports-and-plants` | 3.5 |
 | a full close | `review-reports-and-plants` | 3.10 |
 | an outbound item filed, a claim held, a change another project depends on, or another write outside this project (anything else) | `board-at-close` | 3.14 |
 | a gate reached verified-live | `infrastructure-at-close` | 4 |
 | backlog cleanup or periodic triage | `action-items-triage` | 4 |
 | work continues | `close-out-chat` | 4.5 |
 | frontmatter `stream: side-quest` | none (Step 2.6 line) | 2.6 |
+
+On a lite close, a row whose step the tier skips is not a branch: do not read its file, and leave it out of the trace line. (Step 3.5 on a lite close is the tracking-claim check only.)
 
 ### Step 1: Review the session
 
@@ -270,11 +272,18 @@ A lint size check is planned to take this step over; until it lands, check by ha
 
 Use the human operator's first name (e.g. `Operator-A`, `Operator-B`, `Operator-C`).
 
-**Multi-operator projects:** use `references/multi-operator-flags.md` (read at Step 0) for the team flag prompt, the read/dismiss steps, and the flag expiry pass (Step 3.13). **Solo operators** (Steps 3.12-3.13): apply the `operator` field as usual and skip the team flag prompt, team read tracking and the flag expiry pass -- there are no other operators to notify.
+**Multi-operator projects:** use `references/multi-operator-flags.md` (read at Step 0) for the team flag prompt, the read/dismiss steps, and the flag expiry pass (Step 3.13). A project rule or an operator's rule can turn off the team flag prompt. It cannot turn off the flag expiry pass (Step 3.13). **Solo projects** (Steps 3.12-3.13): set the `operator` field as usual. Skip the team flag prompt, team read tracking and the flag expiry pass. There are no other operators to notify.
 
-### Step 3.13: Flag expiry pass (multi-operator projects only, full closes)
+### Step 3.13: Flag expiry pass (multi-operator projects, full closes)
 
-Procedure: `references/multi-operator-flags.md`, section "Flag expiry pass". Solo projects skip this step (Step 3.12).
+**At a full close of a multi-operator project, the flag expiry pass always runs.** No project rule or operator rule turns it off. The pass has two parts.
+
+1. **Scan (always; needs no operator).** Find each flag past its date, as the reference defines it (a due date that passed, or the age limit for a flag with no due date).
+2. **Choice (the operator only).** For each flag past its date, ask the operator in chat: refresh or expire. This question is part of the pass; a rule that turns off the team flag prompt does not turn it off. Do not choose for the operator. If nobody can choose (the operator is away or does not answer, or the close runs unattended), change no flags.
+
+Write one result line at the end of What happened. It always starts with `flag expiry:`. Forms: `flag expiry: 0 past date`; `flag expiry: 2 past date - <file> (refreshed); <file> (expired)`; `flag expiry: 1 past date - <file> (no change, nobody can choose)`. Name each flag with no change in What's next too. A missing line means the pass did not run. Solo projects and lite closes skip this step.
+
+Procedure: `references/multi-operator-flags.md`, section "Flag expiry pass".
 
 ### Step 3.14: Cross-project write check (all projects, all tiers)
 

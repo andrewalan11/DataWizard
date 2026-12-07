@@ -13,6 +13,7 @@ edit_log:
   - 'DW-S552 2026-12-01 - v4.12.1: legacy roster pointer goes straight to no-ledger-roster.md'
   - 'DW-S564 2026-12-01 - v4.13.0: solo example path fixed; closed field in both templates; solo section unquoted; static 0.2 page line'
   - 'DW-S581 2026-12-04 - v4.14.0: closer trace line placeholder added to the content structure (SKILL.md Step 4)'
+  - 'DW-S587 2026-12-04 - v4.14.1: closer trace line placeholder holds no form; written last at Step 4; flag expiry: slot'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -67,7 +68,7 @@ The 0.2 page is not edited at close when it is static (SKILL.md Step 3, sub-step
 
 *Orientation sweep trace (carried verbatim from the claim stub, PI Orientation Step 6; format: [[Orientation Flag Sweep - Query Spec]], "The compliance trace"). A missing line means the sweep did not run -- do not omit it.*
 
-*Closer trace line (the last vault write of the close, SKILL.md Step 4): `closer [<version>]: <tier> | branches: <each yes, or none> | refs read: <files actually read>`. A missing line means the close skipped it.*
+*Closer trace line: not written at Step 2. The close adds it last, at Step 4, after all other vault writes; SKILL.md Step 4 gives the format. Do not put a form for it in the draft. A missing line means the close skipped it.*
 
 ### What happened
 
@@ -77,6 +78,7 @@ under bold topic headers. Include file paths for anything created or modified.]
 **Files created:** [list with full paths]
 **Files updated:** [list with full paths]
 **Files archived/moved:** [list if applicable]
+[Two or more operators, full close: the `flag expiry:` result line, added at Step 3.13 (SKILL.md).]
 **Status:** complete | in progress — [what's pending]
 
 ### Learnings

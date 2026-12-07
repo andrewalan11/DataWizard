@@ -1,5 +1,5 @@
 
-seed: 1.16.4
+seed: 1.16.5
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,16 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.5
+
+**Patch release (2026-12-07): session-closer 4.14.1, a board sentence and four tool-behavior lines.** Docs only; no script changes. Shipped in the Seed:
+
+- `Skills/session-closer/` 4.14.1 (was 4.14.0): at a full close of a project with two or more operators, the flag expiry pass always runs and writes one result line that starts with `flag expiry:`; the operator chooses refresh or expire for each flag past its date, and no flag changes when nobody can choose; a rule can turn off only the team flag prompt (and with it the automatic flag). Four wording fixes.
+- `Protocols/Conventions Registry/26.0 Coordination board.md`: change a board field by its key, never by a text replace of its old value.
+- Guides: two sub-agent lines in `Cowork Build Environment/8.2`, one scheduled-task line in `Cowork Scheduled Tasks.md`, one Python line in `Cowork Build Environment/3.0`.
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. `protocol` stays 1.8. (DataWizard, 2026-12)
 
 ## What's New in 1.16.4
 

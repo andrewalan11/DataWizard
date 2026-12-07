@@ -3,13 +3,14 @@ title: 'Multi-Operator Flags'
 type: skill-reference
 parent: "[[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]]"
 created: '2026-10-18'
-updated: '2026-12-03'
+updated: '2026-12-04'
 operator: Andrew
 origin: 'DW-S422 2026-10-18 - moved verbatim from session-closer SKILL.md v4.10.3'
 edit_log:
   - 'DW-S422 2026-10-18 - created: moved verbatim from session-closer SKILL.md v4.10.3'
   - 'DW-S564 2026-12-01 - v4.13.0: read at Step 0; Shared files at close and Shell embeds at close sections'
   - 'DW-S574 2026-12-03 - v4.13.1: team flag prompt asks in chat by default, picker only when the operator asks'
+  - 'DW-S587 2026-12-04 - v4.14.1: a rule can turn off the team flag prompt (and the auto-flag) only; expiry pass binding-rule pointer; the operator chooses; nobody-can-choose case'
 ---
 
 *Part of the [[_DataWizard/Seed/Skills/session-closer/SKILL|session-closer]] skill*
@@ -35,6 +36,8 @@ Binding rule (SKILL.md Steps 3 and 3.9): with two or more operators, a session a
 
 ## Team flag prompt
 
+A project rule or an operator's rule can turn off this prompt. When the prompt is off, a close sets no flags: the auto-flag for an ungraceful close (below) is off too. The rule cannot turn off the flag expiry pass (SKILL.md Steps 3.12 and 3.13).
+
 **Team flag prompt (multi-operator projects only).** If the project has more than one operator, present the user with a list of files created or substantially updated this session. Pre-select:
 - Any file created this session with `priority: high`
 - New synthesis documents, analyses, or research notes
@@ -59,17 +62,19 @@ For each file the user selects:
 
 ## Flag expiry pass
 
-> Solo projects and lite closes skip this step. **Scope: only flags set on or after the Flag Surfacing Chain ship date (Seed 1.3.0 -- see VERSION.md's What's New).** Flags that predate delivery are a pre-existing backlog handled by a dedicated triage session; never mass-expire them here (at rollout, entire per-person queues are older than any age threshold -- expiring them would stamp `expired-unread` on flags that were never deliverable).
+> Binding rule: SKILL.md Step 3.13. The pass always runs at a full close of a multi-operator project, and the entry gives its result in one line that starts with `flag expiry:`. Solo projects and lite closes skip this step. **Scope: only flags set on or after the Flag Surfacing Chain ship date (Seed 1.3.0 -- see VERSION.md's What's New).** Flags that predate delivery are a pre-existing backlog handled by a dedicated triage session; never mass-expire them here (at rollout, entire per-person queues are older than any age threshold -- expiring them would stamp `expired-unread` on flags that were never deliverable).
 
 Scan the project for live flags (`flag` present, `flag` date on/after the ship date) that are **not** already `flag_status: deferred`. A deferred flag was consciously read (F3 put that on the record) -- never overwrite it. A flag in scope is **expired** when:
 
 - it carries a `flag_due` and today is past `flag_due` (silence became a decision at the deadline the flagger set), OR
 - it has no `flag_due` and its `flag` date is more than **21 days** old (the backstop so undated flags still eventually resolve).
 
-For each expired flag, do one of:
+For each expired flag, ask the operator which one (SKILL.md Step 3.13), then do it:
 
 - **Refresh** -- if the ask is still live, re-stamp `flag` to today and set or update `flag_due` and a real `flag_note`, so it re-enters the queue with a fresh clock.
 - **Expire** -- set `flag_status: expired-unread`, clear the `flag_for` names, and record in the `flag_note` that the `flag_default` (if any) is now in effect.
+
+**Nobody can choose** (the operator is away or does not answer, or the close runs unattended): do not refresh or expire. Change no flags. Give each flag in the result line with `(no change, nobody can choose)` and name it in What's next (SKILL.md Step 3.13).
 
 This pass is the **only automatic writer of `flag_status: expired-unread`** and the only automatic name-clearer -- the orientation sweep is read-only (PI Orientation Step 6 / [[Orientation Flag Sweep - Query Spec]]). It runs at close because close already patches shared surfaces. Dated flags expire on the flagger's own deadline; undated flags get the 21-day backstop; deferred flags are exempt (already read). An `expired-unread` flag is itself the record that delivery failed.
 
