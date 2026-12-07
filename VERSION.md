@@ -1,5 +1,5 @@
 
-seed: 1.16.5
+seed: 1.16.6
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,18 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.6
+
+**Patch release (2026-12-07): never copy a board file.** Docs only; no script changes. One rule said where a copy of a board file goes. The board header says never copy one. Now the rule, the header and the template agree. Shipped in the Seed:
+
+- `Protocols/Conventions Registry/10.0 Archiving.md`: the "Board copies" case becomes "Board files": never copy a shared coordination board file before you edit it; the board table and its nightly snapshot are the rollback.
+- `Protocols/Conventions Registry/26.0 Coordination board.md`: one sentence in "Who writes the table" names the rollback.
+- `Templates/Coordination Board - Template.md`: the header gains the "Do not copy" line that the render writes.
+
+**Action for other projects:** a project skill that asks for a rollback copy before an edit leaves the board files and inboxes out. Copies that already exist are kept. They move to an archive mirror only in a tidy the operator rules (Archiving, 10.0).
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. `protocol` stays 1.8. (DataWizard, 2026-12)
 
 ## What's New in 1.16.5
 

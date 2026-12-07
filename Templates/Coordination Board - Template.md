@@ -2,11 +2,12 @@
 title: Coordination Board
 type: coordination-board
 created: YYYY-MM-DD
-updated: 2026-11-09
+updated: 2026-12-07
 next_free: B-0004
 generated_by: board.py render
 operator: Operator-A
 edit_log:
+  - '2026-12-07 - header: do not copy this file or an inbox before you edit it; the table and its nightly snapshot are the rollback (DataWizard, 2026-12)'
   - '2026-11-09 - hand path: render-time checks (unknown key, 120-character summary) and the one-line HTML-comment note form (DataWizard, 2026-11)'
   - '2026-11-02 - index plus one inbox per project: header says what the index and the inboxes hold; hand posts only at the end of the index Live section; count table line; inbox type coordination-board-inbox (DataWizard, 2026-11)'
   - '2026-11-01 - seen sentence and seen_by grammar line aligned with board.py schema 8 (several recipients add themselves to seen_by; awareness asks lapse after 30 days); targets moved to Board - Targets.md; example awareness ask shows seen_by (DataWizard, 2026-11)'
@@ -18,6 +19,8 @@ edit_log:
 *Starter for the vault-level coordination board. Copy it to `_Coordination/Board.md` at the vault root (or the `board_dir` set in `Vault Config.md`) and delete the three example blocks. The well-known targets go in `Board - Targets.md` beside the board (type `coordination-board-targets`): the render writes a starter there once when the file is missing and never overwrites it, so replace its list with your own, one per line, in the form `store:<store-name> - <vault path of the shared store, or where it lives outside the vault>` or `<ABBR>: path:<project home>/<infrastructure folder>/0.2 Session Log - <Project>.md`. This note is the index. The render also writes one inbox per project, `Inbox/<ABBR>.md` beside it (type `coordination-board-inbox`), with the asks addressed to that project alone, and moves each such ask there from `## Live` below. Once `board.py render` runs, it owns this file and the inboxes: the frontmatter, the header below and every block are machine-written, and this italic paragraph is dropped. Rules: Conventions Registry, entry "Coordination board". Remove this paragraph when you copy.*
 
 # Coordination Board
+
+**Do not copy this file or an inbox before you edit it.** No `.bak` here. The board table and its nightly snapshot are the rollback: the render rebuilds these files from the table.
 
 Cross-project asks and write claims for the whole vault. Each row is a pointer; the content stays where it points. Rendered by `board.py render` from the `board` table in the operational database. This note is the index: asks to two or more projects or to `all`, every live claim, recently closed rows, and the count of what waits in each project's inbox (`Inbox/<ABBR>.md` beside this note, the asks addressed to that one project alone). Read this note and your own inbox. Rule: Conventions Registry, entry "Coordination board".
 
