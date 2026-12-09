@@ -1,5 +1,5 @@
 
-seed: 1.16.6
+seed: 1.16.7
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,18 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.7
+
+**Patch release (2026-12-09): the close-out block reaches the operator.** Docs only; no script changes. Many closes ended without the starter prompt for the next session: the reference that builds it was often not read, a close run by a sub-agent read itself as unattended, and a lead that used a sub-agent did not pass the block on. Shipped in the Seed (`Skills/session-closer/` 4.14.2):
+
+- **Decided before the trace line.** `SKILL.md` reads `references/close-out-chat.md` at every close, before the closer trace line. The trace line records the decision: `starter prompt: yes`, or `no` with one of three fixed reasons. One test: What's next has a Priority 1. A yes with no box in chat is a failed close.
+- **A close run by a sub-agent is attended.** Unattended means a scheduled task, or a run that no operator started in chat and no operator will read. In doubt, the close is attended. The sub-agent ends its report with a section headed `For the operator - give word for word`, at every attended close; the lead gives it to the operator word for word (`references/close-out-chat.md`; `Guides/Cowork Build Environment/8.2 Device Bridge - Sub-agents and Orchestration.md`).
+- **No opener key: the task lines alone.** With no `next_session_opener` set in Vault Config, the starter prompt is the task lines that point to Priority 1 (was: no prompt) (`references/close-out-chat.md`; `Templates/Vault Config - Template.md`).
+
+**Action for other projects:** a project's own close agent brief gains the relay line: the lead gives the sub-agent's `For the operator - give word for word` section to the operator word for word, boxes as boxes, as the last thing in its message.
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. `protocol` stays 1.8. (DataWizard, 2026-12)
 
 ## What's New in 1.16.6
 

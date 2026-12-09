@@ -7,15 +7,15 @@ description: >-
   pick up where we left off' in a new thread and there's no log entry for the
   previous session.
 type: skill
-updated: '2026-12-04'
+updated: '2026-12-09'
 origin: 'DW-S158 2026-06-08 - backfilled from the earliest edit_log entry (D127)'
-version: '4.14.1'
+version: '4.14.2'
 edit_log:
-  - 'DW-S552 2026-12-01 - v4.12.1: conditional reads at Steps 2.6 and 3.14; Step 3.8 no trim at close; Step 4.5 starter prompt (references/close-out-chat.md); wording nits'
   - 'DW-S564 2026-12-01 - review fixes'
   - 'DW-S574 2026-12-03 - v4.13.1: approved should-fixes (Backlog item while a release is staged, mv, orphan sweep result, edit_log quoting pointer, flag prompt in chat)'
   - 'DW-S581 2026-12-04 - v4.14.0 moves-only pass (Rule Map DW-S578 rev 1): 16 rows to references, 9 stories to changelog, Step 0 branch table and closer trace line added'
   - 'DW-S587 2026-12-04 - v4.14.1: flag expiry pass always runs at a full multi-operator close (scan always, the operator chooses, flag expiry: result line); lite branch rule; intro softened'
+  - 'DW-S636 2026-12-09 - v4.14.2: starter prompt decided before the trace line (starter prompt: item, fixed reasons); close-out-chat an always row; Step 4.5 one test (Priority 1), three removals, sub-agent relay section; Step 2 chat deliverable names the close-out block'
 ---
 
 # Session Closer Skill
@@ -95,7 +95,7 @@ When in doubt, go full. State the chosen tier in one line before proceeding (e.g
 | an outbound item filed, a claim held, a change another project depends on, or another write outside this project (anything else) | `board-at-close` | 3.14 |
 | a gate reached verified-live | `infrastructure-at-close` | 4 |
 | backlog cleanup or periodic triage | `action-items-triage` | 4 |
-| work continues | `close-out-chat` | 4.5 |
+| always | `close-out-chat` | 4 (before the trace line); 4.5 |
 | frontmatter `stream: side-quest` | none (Step 2.6 line) | 2.6 |
 
 On a lite close, a row whose step the tier skips is not a branch: do not read its file, and leave it out of the trace line. (Step 3.5 on a lite close is the tracking-claim check only.)
@@ -112,7 +112,7 @@ Scan the conversation for:
 
 ### Step 2: Draft the session log entry
 
-Write the close artifacts directly to the vault -- no pre-write approval gate for routine closes. The chat deliverable is exactly two things: the **files touched** (created / updated / moved) and **What's next**; log-entry composition, frontmatter stamping, edit_logs and ledger updates happen in the vault, not in chat.
+Write the close artifacts directly to the vault -- no pre-write approval gate for routine closes. The chat deliverable is the **files touched** (created / updated / moved) and **What's next**, then the Step 4.5 close-out block and the Step 5 thread name; log-entry composition, frontmatter stamping, edit_logs and ledger updates happen in the vault, not in chat.
 
 **Always stop and ask before writing judgment-class items:** a Decision Log entry or a change note to one (it guides future sessions), a status change on someone else's work (you speak for another operator), or a claim about what a third party said (misattribution risk). Scope: the close ceremony only -- the PI Working Rules (share plan first, show edits) still govern live working sessions. When proposing a Decision Log entry, ask the operator: Binding or Working approach (optional; Conventions Registry 13.0).
 
@@ -319,14 +319,15 @@ Write the changes directly. Exception: a Decision Log entry is judgment-class --
 
 Periodic full triage (every ~30 sessions): `references/action-items-triage.md`.
 
-**Closer trace line (both tiers, every close).** This is the last vault write of the close, after all other Step 4 work: add one line to the entry, under the orientation sweep trace: `closer [<version>]: <tier> | branches: <each yes, or none> | refs read: <files actually read>`. `branches`: each yes row of the Step 0 branch check except the `always` rows, in the words of the fact that is true (e.g. `a claim held`). Leave out `close-out-chat` (Step 4.5, chat only). A missing or short line shows a skipped read.
+**Closer trace line (both tiers, every close).** This is the last vault write of the close, after all other Step 4 work: add one line to the entry, under the orientation sweep trace: `closer [<version>]: <tier> | branches: <each yes, or none> | refs read: <files actually read> | starter prompt: yes` or `... | starter prompt: no (<reason>)`. `branches`: each yes row of the Step 0 branch check except the `always` rows, in the words of the fact that is true (e.g. `a claim held`). Before you write this line, read `references/close-out-chat.md` and decide whether the starter prompt is due (Step 4.5). The item records that decision. Reasons, in these words only: `no Priority 1`, `unattended`, `Priority 1 held by a live session`. A sub-agent that runs the close and finds the prompt due writes `yes (via lead)`. A missing or short line shows a skipped read. A line with no `starter prompt:` item shows that Step 4.5 was not decided.
 
 ### Step 4.5: Next-session recap, suggested model and starter prompt
 
-Just before suggesting the thread name, give a brief, action-oriented recap -- never a generic "nice work, see you next time." One or two sentences at most, spoken in chat only (not written to the vault):
+At an attended close, just before suggesting the thread name, give a brief, action-oriented recap -- never a generic "nice work, see you next time." One or two sentences at most, spoken in chat only (not written to the vault).
 
-- **Next up** and **Suggested model:** read `references/close-out-chat.md` now.
-- **Starter prompt:** when work continues, read `references/close-out-chat.md` and give a labelled copy-box prompt after the model line, built from the operator's Vault Config opener keys plus 1-2 task lines that point to Priority 1. Skip the whole step when the work is finished, the close is unattended, or there is no Priority 1. (DataWizard, 2026-12)
+**Required at every attended close, both tiers.** The reference `references/close-out-chat.md` was read before the trace line (Step 4). Just before the thread name, give the close-out block in chat: the recap, the model line, and the starter prompt in a labelled copy box. The starter prompt is due whenever What's next has a Priority 1. Only three things remove it: What's next has no Priority 1 (skip the whole block); the close is unattended (skip the whole block); another live session holds Priority 1 (give the recap and the model line, no prompt). A trace line that says `starter prompt: yes` and a chat with no box is a failed close: give the box before the thread name.
+
+**When a sub-agent runs the close.** The close is attended when an operator is in the lead thread (in doubt, attended): end the report with a section headed `For the operator - give word for word` that holds the close-out block and the thread name box, for the lead to give word for word (`references/close-out-chat.md`, "When a sub-agent runs the close"). (DataWizard, 2026-12)
 
 ### Step 5: Suggest final thread name
 
