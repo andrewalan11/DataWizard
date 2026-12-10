@@ -7,15 +7,15 @@ description: >-
   pick up where we left off' in a new thread and there's no log entry for the
   previous session.
 type: skill
-updated: '2026-12-09'
+updated: '2026-12-10'
 origin: 'DW-S158 2026-06-08 - backfilled from the earliest edit_log entry (D127)'
-version: '4.14.2'
+version: '4.14.3'
 edit_log:
-  - 'DW-S564 2026-12-01 - review fixes'
   - 'DW-S574 2026-12-03 - v4.13.1: approved should-fixes (Backlog item while a release is staged, mv, orphan sweep result, edit_log quoting pointer, flag prompt in chat)'
   - 'DW-S581 2026-12-04 - v4.14.0 moves-only pass (Rule Map DW-S578 rev 1): 16 rows to references, 9 stories to changelog, Step 0 branch table and closer trace line added'
   - 'DW-S587 2026-12-04 - v4.14.1: flag expiry pass always runs at a full multi-operator close (scan always, the operator chooses, flag expiry: result line); lite branch rule; intro softened'
   - 'DW-S636 2026-12-09 - v4.14.2: starter prompt decided before the trace line (starter prompt: item, fixed reasons); close-out-chat an always row; Step 4.5 one test (Priority 1), three removals, sub-agent relay section; Step 2 chat deliverable names the close-out block'
+  - 'DW-S643 2026-12-10 - v4.14.3: Priority 1 read by meaning; sub-agent section names the held-by-a-live-session case; Step 5 skips the thread name box at an unattended close'
 ---
 
 # Session Closer Skill
@@ -331,7 +331,7 @@ At an attended close, just before suggesting the thread name, give a brief, acti
 
 ### Step 5: Suggest final thread name
 
-Suggest a final thread name. Solo-operator format: `checkmark ProjectAbbrev SNN - brief description` (e.g., `√ DW S43 - Weave git migration final stage`). Multi-operator format: `checkmark PROJ_YYYY-MM-DD_INITIALS_NN - description` (e.g., `√ WV_2026-06-10_AA_01 - session ID convention update`). The checkmark prefix signals the session is complete; base the description on what actually happened, not the provisional name from orientation.
+At an unattended close, skip the thread name box. Suggest a final thread name. Solo-operator format: `checkmark ProjectAbbrev SNN - brief description` (e.g., `√ DW S43 - Weave git migration final stage`). Multi-operator format: `checkmark PROJ_YYYY-MM-DD_INITIALS_NN - description` (e.g., `√ WV_2026-06-10_AA_01 - session ID convention update`). The checkmark prefix signals the session is complete; base the description on what actually happened, not the provisional name from orientation.
 
 Present the final thread name on its own line inside a fenced code block (triple backticks) with nothing else in the block, so it renders as a one-click-to-copy box in chat.
 

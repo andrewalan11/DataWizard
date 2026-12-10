@@ -1,5 +1,5 @@
 
-seed: 1.16.7
+seed: 1.16.8
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,16 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.8
+
+**Patch release (2026-12-10): closer wording fixes.** Docs only; no script changes. Shipped in the Seed (`Skills/session-closer/` 4.14.3):
+
+- **Priority 1 by meaning.** Priority 1 is the first thing to pick up in What's next, whatever words the entry uses for it; What's next has no Priority 1 only when it names nothing to pick up (`references/close-out-chat.md`).
+- **Sub-agent section, third case.** When another live session holds Priority 1, the sub-agent's relay section holds the recap, the model line and the thread name box (`references/close-out-chat.md`).
+- **Unattended close.** Step 5 skips the thread name box at an unattended close (`SKILL.md`). The catalog row in `SKILLS.md` reads more clearly.
+
+**Propagation:** `update_seed.sh`, only if your Seed is not the shared vault Seed. No Project Instructions change and no re-paste. `protocol` stays 1.8. (DataWizard, 2026-12)
 
 ## What's New in 1.16.7
 
