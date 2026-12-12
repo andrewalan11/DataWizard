@@ -3,7 +3,7 @@ title: Cowork Scheduled Tasks
 type: guide
 scope: seed
 created: '2026-06-15'
-updated: '2026-12-07'
+updated: '2026-12-12'
 operator: Andrew
 edit_log:
   - 'DW-S479 2026-11-08 - classifier blocks disabling a task; audit tasks of quiet projects'
@@ -28,6 +28,7 @@ edit_log:
   - 'DW-S502 2026-11-11 - review fixes: create_trigger: how to give a task a second model is not known yet'
   - 'DW-S523 2026-11-19 - device-bound task: model change refused, prompt edit accepted'
   - 'DW-S612 2026-12-07 - Seed 1.16.5: update call cannot change a task''s folders'
+  - 'Seed 1.16.9 2026-12-12 - which model a task runs on (open); folder grant in an unattended auto-approve run; deleting a task deletes its sessions (not tested)'
 ---
 
 # Cowork Scheduled Tasks
@@ -44,7 +45,7 @@ Operational guidance for running DataWizard automation as Cowork scheduled tasks
 
 A scheduled task runs on a single model for its entire run; it cannot switch models partway through. Mixed-model workflows (for example a Sonnet extraction pass plus an Opus review pass) must be split into a two-task architecture: one task per model, each on its own cadence. The corpus-enrichment skill's Sonnet-batch-plus-separate-Opus-review pattern is the worked example. (S160)
 
-`create_trigger` takes no model choice: a task created with it runs on the default model. How to give a task a second model is not known yet. (DataWizard, 2026-11)
+`create_trigger` takes no model choice: a task created with it runs on the default model. How to give a task a second model is not known yet. (DataWizard, 2026-11) Another sighting: a task took the model of the session that created it. Which holds is not settled; check the model that a run reports. (2026-12)
 
 For a task bound to a computer, `update_trigger` also cannot change the model; see Managing tasks below.
 
@@ -69,14 +70,14 @@ A task that runs without a human in the loop needs all of:
 
 ## Managing tasks: account scope, update_trigger, list_triggers
 
-- **Scheduled tasks are account-level, not per-project.** `list_triggers`, `update_trigger` and `delete_trigger` see and edit every task on the account, across all projects. Filter by name or prompt before acting; never delete or disable a task by its position in the list. (DataWizard, 2026-10)
+- **Scheduled tasks are account-level, not per-project.** `list_triggers`, `update_trigger` and `delete_trigger` see and edit every task on the account, across all projects. Filter by name or prompt before acting; never delete or disable a task by its position in the list. (DataWizard, 2026-10) Deleting a task also deletes every session it started, including a one-time reminder's session (reported, not tested: nothing was deleted to check it). Never delete a reminder from inside the session it delivers to. Keep what a run must keep in the vault, and disable a task rather than delete it while its sessions still matter. (2026-12)
 - **`update_trigger` with a new prompt on a computer-bound task re-signs the prompt through the desktop app and needs the linked computer online.** Send schedule, name and enabled changes in a promptless call - those apply immediately without the computer. Change the prompt only while the computer is linked. (DataWizard, 2026-10)
 - **A device-bound task accepts prompt edits from a session but refuses a model change.** `update_trigger` failed with "model cannot be patched directly on a device-bound routine". Change the model in the desktop app. Seen once. (DataWizard, 2026-11)
 - **The update call cannot change a task's folders.** To give an existing task more folders, add an optional last step to its prompt that asks for them, or make a new task. (Prompt changes: see the bullet above.) (DataWizard, 2026-12)
 - **`list_triggers` returns every task's full prompt inline** - enough to overflow the tool-result cap on an account with many tasks. Query the saved tool-result file with `jq` or Python instead of reading it inline. (DataWizard, 2026-10)
 - **A task created with `requires_local_device` binds to that computer at creation and defaults to `permission_mode: auto`** (the create result says so). Decide at creation whether the task needs the computer; for what happens when it is absent at fire time, see Other known failure modes. (Holonic Canvas, 2026-10)
 - **A task created without `folders` gets no folders, even when the creating conversation has folders connected.** The create result shows `folders_state: FOLDERS_STATE_NONE`; the run can still reach the vault through the Obsidian MCP, but a file write to another folder (`device_commit_files`, the device shell) has no target. Pass `folders` explicitly at creation (with `requires_local_device`) and check the result says `FOLDERS_STATE_PRESENT`. (DataWizard, 2026-10)
-- **In a timed run, the Obsidian MCP can write the vault while the device shell reports no connected folders.** Even with `folders` set at creation, one task found "no connected folders" in the device shell, yet appended to a vault note through `write_note` in append mode. Have the task prompt load the Obsidian tools with an exact `select:` list in ToolSearch and use them for vault writes, not the device shell. (MetaMyth, 2026-10; seen once)
+- **In a timed run, the Obsidian MCP can write the vault while the device shell reports no connected folders.** Even with `folders` set at creation, one task found "no connected folders" in the device shell, yet appended to a vault note through `write_note` in append mode. Have the task prompt load the Obsidian tools with an exact `select:` list in ToolSearch and use them for vault writes, not the device shell. (MetaMyth, 2026-10; seen once) In an unattended run of a task set to approve automatically, which started with no shell folder, one folder request was granted at once with nobody present (seen twice). (2026-12)
 - **Test a new task with a one-time copy of its exact prompt** (`run_once_at` a few minutes out, plus a test-only line such as a forced input window). It runs in the real harness - approvals, sub-agent model choice, folders, the device shell - which an interactive run in your own session does not test. Snapshot the files the task must not touch first (size and modification time) and compare after. (DataWizard, 2026-10)
 - **`fire_trigger` with `text` makes the run work twice.** The task prompt runs as the first turn, then the `text` arrives as a second user turn, and the run repeated all its steps (two log lines and two store documents per start, one without the text and one with it). Start runs without `text`, and write the prompt so every step is safe to repeat (see the idempotency requirement above). (MetaMyth, 2026-10; seen once)
 - **A run started from a published page reached the artifact store every time, but the vault only sometimes.** Four page-started runs of one test task (`requires_local_device`, `folders` set) wrote no vault file, while a later page-started run of a different task did, through the Obsidian MCP. Treat vault access on a page-started run as unproven and let the task test it on each run. How a page starts a task: **Published Artifacts and ArtifactData Behaviors**, Page runtime calls. (MetaMyth, 2026-10; seen once)

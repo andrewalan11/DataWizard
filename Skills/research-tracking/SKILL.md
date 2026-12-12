@@ -8,14 +8,15 @@ description: >-
   accumulating without a tracking system, or any time you are about to evaluate
   a tool, repo, framework, or external resource.
 type: skill
-updated: '2026-11-19'
-version: '1.6.0'
+updated: '2026-12-12'
+version: '1.6.1'
 edit_log:
   - "DW-S243 2026-08-05 - v1.5: After Fan-Out routing subsection (routing loop
     for fan-out outputs)"
   - 'DW-S400 2026-10-12 - v1.5.1: memory-surface sources (web-primary, lead lists not figures) under the Output column; After Research -- Fold Verdicts Back'
   - 'DW-S456 2026-11-02 - v1.5.2: references/tracking-index-template.md example link made generic'
   - 'Seed 1.15.0 2026-11-19 - v1.6.0: look lines written by look_write.py replace hand-typed table rows (Conventions Registry 38.0); duplicate check, queueing, and the first look rewritten'
+  - 'Seed 1.16.9 2026-12-12 - v1.6.1: look_write.py add - --for takes the upper-case abbreviation, url: key needs its scheme, one wikilink, what a re-run does'
 ---
 
 # Research Tracking
@@ -162,6 +163,13 @@ slugs it). An outcome of `queued` needs `--trigger "<text>"`;
 any other outcome must have none. Use `--for <ABBR>` only when the
 relevance is about another project. If `add` exits with 4, the note is 40
 KB or more: run `init` for the next part, then `add` again.
+`--for` takes the upper-case abbreviation from `holon_lens_map`; a
+project name is refused. A `url:` key needs its `http://` or `https://`
+scheme, although the ledger stores the key without it. `--view-note` is
+one `[[wikilink]]`. A re-run of `add` with the same values (session id
+included) is refused, because the line id is already in the ledger; a
+re-run with any value changed writes a second line. So after a timeout,
+check the ledger before you run `add` again. A device-shell call stops at 180 s: a loop of 36 slow items (about 5 s each) timed out partway, so keep a loop to about 25 `add` runs per call.
 
 ### After Research -- Batch
 

@@ -1,5 +1,5 @@
 
-seed: 1.16.8
+seed: 1.16.9
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,20 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.16.9
+
+**Patch release (2026-12-12): the tool-behavior pass.** Docs only; no script changes. Shipped in the Seed:
+
+- `Skills/research-tracking/` 1.6.1 (was 1.6.0): `look_write.py add` - `--for` takes the upper-case abbreviation; a `url:` key needs its scheme; `--view-note` is one wikilink; an exact re-run is refused, a changed one writes a second line (check the ledger after a timeout).
+- `Skills/harvest-router/` 1.3.3 (was 1.3.2): Long calls - a long transcript can also come back inline in the tool result.
+- `Guides/Cowork Build Environment/`: 1.0 a lock-free branch test with `git archive` outside the vault; 4.0 `os.rename` into `mnt/` fails with `EXDEV`; 5.0 a shallow clone for the true licence and date, and Claude API sampling settings that can be refused (vendor docs); 8.1 guarded write-and-run, `device_commit_files` refuses to overwrite a file the chat has not staged, a refused folder request for Dropbox or `~/Documents`; 8.2 resume to save reports, a blocked heredoc report, recount totals, the shared cloud workspace, Read without Grep, a sub-agent that stops when the computer sleeps; 8.3 a renamed connected folder, a session with no shell folder; 9.0 the system Chrome by path, `file://` pages that lose localStorage.
+- `Guides/Chrome MCP and Web Tool Behaviors/`: 4.0 artifact links readable only when owned or shared, terms pages refused, a quote that echoes the prompt, YouTube routes; 6.0 `og:image` icons, Reddit media files, the container's egress allowlist; 10.0 more `javascript_tool` blocks, stale element refs; 12.0 the Miro connector on a free account, a long Fathom transcript inline.
+- `Guides/Published Artifacts and ArtifactData Behaviors/`: 1.0 a base64 picture in a page others wrote to; 2.0 the narrow pane, the Whiteboard type in the artifact database.
+- `Guides/Cowork Scheduled Tasks.md`: which model a task runs on (open), a folder grant in an unattended auto-approve run, deleting a task deletes its sessions (reported, not tested).
+- Also: `Editing the Claude Desktop Config.md` (computer use permissions), `Script Portability.md` (bash 3.2 `case` inside `$( )`; paste blocks run first in zsh), MCP Reliability 10.0 (a parallel close can write into a tree mid-scan).
+
+**Propagation:** `update_seed.sh`, only if your Seed is not the shared vault Seed. No Project Instructions change and no re-paste. `protocol` stays 1.8. (2026-12)
 
 ## What's New in 1.16.8
 

@@ -9,8 +9,8 @@ description: >-
   correct folders, sets routing YAML, and appends action items to target
   projects.
 type: skill
-version: '1.3.2'
-updated: '2026-11-22'
+version: '1.3.3'
+updated: '2026-12-12'
 origin: 'DW-S312 2026-09-06 - backfilled DW-S448 from the earliest edit_log entry (D127)'
 operator: Andrew
 edit_log:
@@ -20,6 +20,7 @@ edit_log:
   - 'DW-S470 2026-11-06 - v1.3.0: Fathom paragraph rewritten to the connector path (no export tool); harvest-handoff marker on the Step 6 line; new Hub mode section (D167, D168)'
   - 'DW-S523 2026-11-19 - v1.3.1: Hub mode notes for document sources; Content Interests digest is an aid (D186)'
   - 'DW-S525 2026-11-22 - v1.3.2: Hub mode name check reads the spelling list first; new variants are added as register lines with the operator''s yes (D187, Registry 39.0)'
+  - 'Seed 1.16.9 2026-12-12 - v1.3.3: Long calls - a transcript can also come back inline'
 ---
 # Harvest Router Skill
 
@@ -150,7 +151,9 @@ Harvest Tracking). (4) **Segment it** - the connector output has per-turn
 `[mm:ss](url)` links but no `##` headers; add them by hand
 (transcript-harvest, Segmentation) or prompt for the script (Segmentation
 Prompt below), then set `segmented: true`. **Long calls:** a long call's transcript can
-overflow the tool output into a container file; build the vault note from
+overflow the tool output into a container file, or come back inline in the
+tool result with no file (then write the note in parts from the result and
+check its turn count against the result). With a file, build the vault note from
 that file rather than retyping it, and from then on read the transcript by
 line range (outline first), never whole. Raw transcripts are exempt from
 the split rule (Conventions Registry, Shell and section architecture).

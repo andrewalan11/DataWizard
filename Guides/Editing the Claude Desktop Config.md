@@ -2,7 +2,7 @@
 title: Editing the Claude Desktop Config
 type: guide
 created: '2026-03-21'
-updated: '2026-11-08'
+updated: '2026-12-12'
 status: active
 scope: seed
 edit_log:
@@ -12,6 +12,7 @@ edit_log:
     TextEdit .rtf risk, raw sed repair with app closed (S234; meta-learning
     review S231-S246)
   - 'DW-S484 2026-11-08 - tool behaviors B-0347 (Python edit, Screen Recording grant; Lane B plants P22, P23)'
+  - 'Seed 1.16.9 2026-12-12 - computer use needs Accessibility and Screen Recording'
 ---
 
 # Editing the Claude Desktop Config
@@ -90,7 +91,7 @@ Add a new entry inside `mcpServers`. Follow the server's installation docs for t
 - **Claude can't see your files?** Check that the folder path is in the filesystem server's `args` array, and that you quit and relaunched after saving.
 - **JSON syntax error?** The most common mistakes are missing commas between items, trailing commas after the last item, or curly/smart quotes instead of straight quotes. Use VS Code to validate — it underlines errors in red.
 - **MCP server not connecting?** Check the Developer console in Claude Desktop (Settings → Developer) for error messages.
-- **Screenshots still fail after a macOS Screen Recording grant?** The grant for the Claude desktop app took effect only after a full quit (Cmd+Q) and reopen; closing the window was not enough. Check that a screenshot works before you rely on it. (Kosmosis, 2026-10)
+- **Screenshots still fail after a macOS Screen Recording grant?** The grant for the Claude desktop app took effect only after a full quit (Cmd+Q) and reopen; closing the window was not enough. Check that a screenshot works before you rely on it. (Kosmosis, 2026-10) Computer use from a linked cloud session needs both Accessibility and Screen Recording (on macOS 15 the pane is "Screen & System Audio Recording"). Until the full quit and reopen, `computer_list_apps` lists apps but `computer_resolve_access` resolves none. Plan the check for a time when the operator can restart the app. (2026-12)
 
 ## Keeping a Backup
 

@@ -2,7 +2,7 @@
 title: Script Portability
 type: guide
 created: '2026-09-23'
-updated: '2026-11-15'
+updated: '2026-12-12'
 operator: Andrew
 status: active
 edit_log:
@@ -17,6 +17,7 @@ edit_log:
   - "DW-S456 2026-11-02 - 1.12.1: Shell dialect - set -e does not stop inside an && chain; guard each step (B-0267, Rootland)"
   - 'DW-S500 2026-11-11 - Case-insensitive disks: the cloud container is case-sensitive; run file-creating tests on the Mac (fm_edit 0.3.0)'
   - 'DW-S510 2026-11-15 - Case-insensitive disks: the fixture folder, not the test file location, decides the disk'
+  - 'Seed 1.16.9 2026-12-12 - bash 3.2 and case inside $( ); paste blocks run first in zsh'
 ---
 
 # Script Portability
@@ -35,9 +36,11 @@ macOS ships BSD versions of `sed`, `awk`, `date`, `stat`, `mktemp`; Linux ships 
 
 ## Shell dialect
 
-Target `bash` explicitly (`#!/usr/bin/env bash`), never `sh`, and do not assume the interactive shell: macOS defaults to zsh, so anything an operator pastes into a terminal runs under zsh semantics (word-splitting differs, `**` globbing differs). Instructions handed to operators must be paste-safe under both.
+Target `bash` explicitly (`#!/usr/bin/env bash`), never `sh`, and do not assume the interactive shell: macOS defaults to zsh, so anything an operator pastes into a terminal runs under zsh semantics (word-splitting differs, `**` globbing differs). Instructions handed to operators must be paste-safe under both. The device shell and the cloud container have no zsh (checked: neither has one), so sub-agent tests run bash or dash; the operator's paste is the first zsh run. In paste blocks, quote every variable as `"${X}"`, and avoid `==`, unquoted globs, a `!` next to text, and a `:` modifier (such as `:r`) right after a bare `$X`. (2026-12)
 
 In zsh an unmatched glob is an error, not an empty list. `CAP="$(ls -t ~/Downloads/name-*.json | head -1)"` with no matching file prints an error and leaves `CAP` empty (bash passes the pattern through and `ls` fails, with the same empty result), and the next command then runs with an empty file name. A script that takes a file name must refuse an empty one and say so. (DataWizard, 2026-10)
+
+macOS `/bin/bash` 3.2 misreads `case ... in pattern) ... ;; esac` inside `$( )`: it stops with "syntax error near unexpected token" at the `;;`, and bash 5 in a Linux shell does not show the fault. Use an `if` test there. Have the operator run `/bin/bash -n <script>` (silent when the script parses) before the first real run. (2026-12)
 
 `set -e` does not stop a script on a failure inside an `&&` chain unless the failing command is the last one in the chain, so a failed first step can let the script go on to the next. Guard each operator step with an explicit stop, for example `step_a || { echo "STOP: step A failed"; exit 1; }`. (Rootland, 2026-10)
 
