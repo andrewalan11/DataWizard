@@ -1,5 +1,5 @@
 
-seed: 1.16.9
+seed: 1.17.0
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,25 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.17.0
+
+**Minor release (2026-12-16): Signal ingest.** A new opt-in tool copies new messages from the Signal Desktop chats you choose into one markdown file per day in the vault, and a nightly job keeps them current. Mac only. Shipped in the Seed:
+
+- `Scripts/signal_ingest.py` (new): one chat (`--stream`), the nightly pass (`--all`), `--init` for a new stream (written with `enabled: false`), `--check` (health lines with no message text, names or ids), `--make-plist` (launchd label `com.datawizard.signal-ingest`). Message text is escaped before it is written. Disappearing messages are respected by default. Capture folders must be ignored by git.
+- `Scripts/signal_adapter.py` (new): reads one chat's new messages past a cursor. It decrypts Signal Desktop's database into a temp folder that is always removed. `--self-test`.
+- `Scripts/signal_find_conversations.py` (new): read-only lookup of a chat's id by a loose name; hides one-to-one chat names. `--self-test`.
+- `Scripts/test_signal_ingest.py` (new): fixture tests, no real data.
+- `Guides/Signal Ingest Setup.md` (new): setup, consent, the night job, troubleshooting, and the Signal Desktop version last tested.
+- `GUIDES.md`: the row.
+
+**Needs:** macOS, Signal Desktop linked to your phone, Python 3.9 or newer, `sqlcipher` (Homebrew), the Python package `cryptography`.
+
+**Known gaps:** files and images are not copied (a `[attachment not captured]` line marks them); very long messages may be cut short; no Linux or Windows; Signal can change its database without notice.
+
+**What to do:** nothing breaks and nothing runs until you set it up. Run `update_seed.sh`. To use it, follow `Guides/Signal Ingest Setup.md`. The night job runs the Seed copy of the script, so a later Seed update changes what runs at night.
+
+**Propagation:** opt-in tool. Seed users get it through `update_seed.sh` (or a pull) and find it through the `GUIDES.md` row and this note. Nothing reaches other projects on its own: no Registry rule, no lint check, no Project Instructions change, no re-paste. (DataWizard, 2026-12)
 
 ## What's New in 1.16.9
 

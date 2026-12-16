@@ -2,7 +2,7 @@
 title: DataWizard Guides
 type: project-doc
 created: '2026-06-22'
-updated: '2026-11-11'
+updated: '2026-12-16'
 origin: 'DW-S195 2026-06-22 - backfilled from the earliest edit_log entry (D127)'
 operator: Andrew
 edit_log:
@@ -48,6 +48,7 @@ edit_log:
   - 'DW-S455 2026-11-02 - Coordination Board template row: index plus one inbox per project'
   - 'DW-S484 2026-11-08 - Published Artifacts row: sectioned, publish_files UUID slug, Docs-type birth (Lane B plants)'
   - 'DW-S502 2026-11-11 - review fixes: row for Working Principles - continued'
+  - '2026-12-16 - added the Signal Ingest Setup guide row'
 ---
 # DataWizard Guides
 
@@ -113,6 +114,7 @@ These learnings rot faster than any other kind because they have no design-doc h
 | Guide | Covers |
 |---|---|
 | **Telegram Harvesting** | Harvesting Telegram exports into the vault; credentials stay outside git-tracked folders. |
+| **Signal Ingest Setup** | Copying new messages from chosen Signal Desktop chats into one markdown file per day, with a nightly launchd job (Mac only): setup, finding a chat's id, consent, disappearing messages, the health check, and troubleshooting. Attachments and very long messages are known gaps. |
 
 ### Maintainer notes
 | Guide | Covers |
