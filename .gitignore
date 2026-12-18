@@ -23,3 +23,7 @@ Scripts/*.session-journal
 
 # Rollback copies - keep out of the published Seed (DW-S408)
 *.bak
+
+# DW Save hold switch - a per-clone pause, never published; the wildcard keeps
+# renamed copies (.dwsave-hold.old) out too (DW-S630)
+.dwsave-hold*

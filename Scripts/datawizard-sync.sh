@@ -50,6 +50,12 @@
 # same marker comments; a drift test (test_secret_guard.sh) fails until the
 # two copies are byte-identical. Edit it here, then copy the marked span.
 #
+# Hold switch (DW-S630): a file, folder or link named .dwsave-hold in a repo's
+# root holds that repo - DW Save skips it fully (no add, commit, pull or push,
+# no index.lock heal), names it in the result line and the status card, and
+# does not count it as an error. Presence alone decides; the content is a free
+# text reason, never parsed. Only deleting the file releases the hold.
+#
 # Machine label (DW-S419): auto-sync commit messages read
 # "auto-sync <date> <time> on <label>", where <label> is the conf's
 # "machine: <label>" line (one word: letters, digits, . _ -), or "Mac" when
@@ -373,6 +379,38 @@ EOF_SG_COMMITTED
   fi
 }
 
+# is_held DIR (DW-S630) -> 0 when DIR/.dwsave-hold exists in any form: file
+# (empty or not, readable or not), folder, or link (even a dangling one).
+is_held() {
+  [ -e "$1/.dwsave-hold" ] || [ -L "$1/.dwsave-hold" ]
+}
+
+# hold_reason DIR (DW-S630) -> prints the hold's first line for display only:
+# '|', backticks and control characters removed, trimmed, cut to 80
+# characters. Never handed to osascript. Folder, unreadable file or dangling
+# link print a fixed phrase; the repo is held either way.
+hold_reason() {
+  local f="$1/.dwsave-hold" first=""
+  if [ -d "$f" ]; then printf '%s\n' "hold is a folder, no reason readable"; return 0; fi
+  if [ ! -f "$f" ] || [ ! -r "$f" ]; then printf '%s\n' "reason not readable"; return 0; fi
+  first=$(head -n 1 "$f" 2>/dev/null | LC_ALL=C tr -d '|`' | LC_ALL=C tr -c ' -~' ' ')
+  first="${first#"${first%%[! ]*}"}"; first="${first%"${first##*[! ]}"}"
+  first=$(printf '%s' "$first" | cut -c1-80)
+  [ -n "$first" ] || first="no reason given"
+  printf '%s\n' "$first"
+}
+
+# hold_since DIR (DW-S630) -> prints the hold's modification time as
+# YYYY-MM-DD HH:MM (GNU stat first, then BSD, as elsewhere; the link itself,
+# not its target).
+hold_since() {
+  local f="$1/.dwsave-hold" d=""
+  d=$(stat -c %y "$f" 2>/dev/null) || d=$(stat -f '%Sm' -t '%Y-%m-%d %H:%M' "$f" 2>/dev/null)
+  d=$(printf '%s' "$d" | cut -c1-16)
+  [ -n "$d" ] || d="unknown date"
+  printf '%s\n' "$d"
+}
+
 # ---------------------------------------------------------------------------
 # Sync mode
 # ---------------------------------------------------------------------------
@@ -446,6 +484,7 @@ run_sync() {
   SAVED_LIST=""     # "Seed (3 files), Weave Shared (1 file)"
   ERROR_LIST=""     # "Weave Shared (sync conflict)"
   PULLED_LIST=""    # repos that received updates
+  HELD_LIST=""      # repos skipped by a .dwsave-hold (DW-S630)
   ROWS=""           # status note table rows
 
   # --- Coordination board render (ruling R4): fold hand edits into the table ---
@@ -475,7 +514,7 @@ run_sync() {
     esac
   fi
 
-  local DIR NAME RESULT NFILES HEAD_BEFORE HEAD_AFTER UPSTREAM AHEAD committed pulled SG_RC
+  local DIR NAME RESULT NFILES HEAD_BEFORE HEAD_AFTER UPSTREAM AHEAD committed pulled SG_RC HOLD_WHY
   for DIR in "${PROJECTS[@]}"; do
     DIR="${DIR%/}"
     NAME=$(basename "$DIR")
@@ -486,6 +525,17 @@ run_sync() {
       ERRORS=$((ERRORS+1))
       ERROR_LIST="$ERROR_LIST, $NAME (folder not found)"
       add_row "$NAME" "ERROR: folder not found"
+      continue
+    fi
+
+    # --- Hold switch (DW-S630): skip a held repo fully, before anything in .git ---
+    # Checked in $PWD, where git will run: a relative conf line makes "$DIR"
+    # point elsewhere once we are inside the repo.
+    if is_held "$PWD"; then
+      HOLD_WHY=$(hold_reason "$PWD")
+      log "HELD $NAME -- .dwsave-hold present ($HOLD_WHY); not saved, not pulled, not pushed"
+      HELD_LIST="$HELD_LIST, $NAME"
+      add_row "$NAME" "HELD - not saved, not pushed ($HOLD_WHY). To release: delete .dwsave-hold in the repo root"
       continue
     fi
 
@@ -598,7 +648,7 @@ run_sync() {
   done
   cd "$HOME" 2>/dev/null || true
 
-  SAVED_LIST="${SAVED_LIST#, }"; ERROR_LIST="${ERROR_LIST#, }"; PULLED_LIST="${PULLED_LIST#, }"
+  SAVED_LIST="${SAVED_LIST#, }"; ERROR_LIST="${ERROR_LIST#, }"; PULLED_LIST="${PULLED_LIST#, }"; HELD_LIST="${HELD_LIST#, }"
 
   # --- Result line (stdout -> Shell Commands balloon), desktop notification, log ---
   local SUMMARY OUTCOME="ok"
@@ -616,6 +666,7 @@ run_sync() {
     [ -n "$PULLED_LIST" ] && SUMMARY="$SUMMARY (pulled updates: $PULLED_LIST)"
     notify "DW Sync" "Everything up to date"
   fi
+  [ -n "$HELD_LIST" ] && SUMMARY="$SUMMARY (held: $HELD_LIST)"
   log "RUN finished: $SUMMARY"
 
   write_status_note "$SUMMARY" "$OUTCOME" "$ROWS"
@@ -901,6 +952,9 @@ inspect_plugin_config() {  # DATA_JSON HOTKEYS_JSON
 }
 
 run_doctor() {
+  # Read-only promise: git must not refresh or rewrite any repo's index while
+  # the doctor looks (git status otherwise may take index.lock) - DW-S630.
+  export GIT_OPTIONAL_LOCKS=0
   echo "DW Save doctor - $(ts)"
   echo "(read-only: this checks, it never changes anything)"
   local os; os=$(uname 2>/dev/null)
@@ -930,6 +984,17 @@ run_doctor() {
     for dir in "${PROJECTS[@]}"; do
       dir="${dir%/}"; name=$(basename "$dir")
       if [ ! -d "$dir" ]; then d_fail "$name: folder not found ($dir) - remove the line or re-run --install"; continue; fi
+      if is_held "$dir"; then
+        d_warn "$name: HELD since $(hold_since "$dir") ($(hold_reason "$dir")) - DW Save skips this repo: nothing saved, pulled or pushed. To release: delete .dwsave-hold in the repo root"
+        n=$(file_age_secs "$dir/.dwsave-hold")
+        [ "$n" -gt 1209600 ] && d_warn "$name: the hold is $((n/86400)) days old - while held this repo has no backup; delete .dwsave-hold if it is no longer needed"
+      else
+        local nm
+        for nm in "$dir"/.dwsave-hold?*; do
+          [ -e "$nm" ] || [ -L "$nm" ] || continue
+          d_info "$name: found '$(basename "$nm")' but no .dwsave-hold - this repo is NOT held (the name must be exactly .dwsave-hold; TextEdit adds .txt - make it in Terminal)"
+        done
+      fi
       if ! git -C "$dir" rev-parse --is-inside-work-tree >/dev/null 2>&1; then d_fail "$name: not a git repo ($dir)"; continue; fi
       if ! git -C "$dir" remote get-url origin >/dev/null 2>&1; then d_fail "$name: no 'origin' remote - nothing to push to"; continue; fi
       d_ok "$name: git repo with origin ($(git -C "$dir" remote get-url origin 2>/dev/null))"
@@ -1163,12 +1228,21 @@ EOF_PY
       ahead=$(git -C "$dir" rev-list --count "$up..HEAD" 2>/dev/null); behind=$(git -C "$dir" rev-list --count "HEAD..$up" 2>/dev/null)
       dirty=$(git -C "$dir" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
       case "$ahead" in ''|*[!0-9]*) ahead=0 ;; esac; case "$behind" in ''|*[!0-9]*) behind=0 ;; esac
+      if is_held "$dir"; then
+        if [ "$ahead" -gt 0 ]; then
+          d_warn "$name: HELD - $ahead commit(s) saved locally but not on GitHub (last landed: $landed); DW Save will not push them until .dwsave-hold is deleted"
+        else
+          d_info "$name: HELD - last push landed on GitHub at $landed; DW Save will not push until .dwsave-hold is deleted"
+        fi
+        [ "$dirty" -gt 0 ] && d_info "$name: $dirty change(s) not saved yet (held - DW Save leaves them until the hold is deleted)"
+      else
       if [ "$ahead" -gt 0 ]; then
         d_warn "$name: $ahead commit(s) saved locally but not yet on GitHub (last landed: $landed) - press DW Save; if it keeps failing, check your connection"
       else
         d_ok "$name: last push landed on GitHub at $landed"
       fi
       [ "$dirty" -gt 0 ] && d_info "$name: $dirty change(s) not saved yet (DW Save will pick them up)"
+      fi
       [ "$behind" -gt 0 ] && d_info "$name: $behind commit(s) on GitHub not pulled yet (as of the last save)"
     done
   else

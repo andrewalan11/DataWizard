@@ -1,6 +1,6 @@
 ---
 created: 2026-04-24
-updated: 2026-11-02
+updated: 2026-12-09
 type: guide
 scope: seed
 edit_log:
@@ -19,6 +19,7 @@ edit_log:
     the hostname) in What It Does + Step 1; Step 3: the commit guard's third
     check (secret files in the staged index)"
   - 'DW-S456 2026-11-02 - depersonalized examples (names replaced with neutral placeholders)'
+  - 'DW-S630 2026-12-09 - Hold a repo section (.dwsave-hold switch, near-miss names); Step 5 note: point the hotkey at the Seed copy'
 ---
 
 # DataWizard Sync Setup Guide
@@ -45,6 +46,22 @@ When triggered (manually or on a schedule), the script loops through your collab
 **Secret-file guard.** Before committing, and again right before pushing, DW Save checks each repo for secret files: Telegram `.session` / `.session-journal` files, `.env` and `.env.*` (except `.example`, `.sample`, `.template`), anything under a `Scripts/output/` folder, and `Vault Config.md` (including copies like `Vault Config.md.pre-S371.bak`). Upper and lower case count as the same. It checks both the files about to be committed and every local commit that has not been pushed yet. If it finds one, that repo is not committed or pushed (other repos still save), and the DW Save Status note names the file and the fix: usually `git rm --cached -- "<path>"` (the file stays on disk), then add it to `.gitignore` and save again. This works even when `.gitignore` is missing or wrong. There is no override. If the check itself cannot run, the repo is blocked too. Running a `~/Scripts` copy? Re-copy it (Step 2) or re-run `--install` to get this guard.
 
 **Machine label.** Each commit message reads `auto-sync <date> <time> on <label>`. The label comes from a lower-case `machine: <label>` line in `~/.datawizard-sync.conf` -- one word of letters, digits, `.`, `_` or `-` (for example `machine: Studio`). With no such line the label is `Mac`; a value with spaces or other characters is ignored (the label stays `Mac` and the log gets one `WARN` line per run). DW Save never puts your computer's network name in a commit message. `--install` writes `machine: Mac` when the line is missing and keeps any value you set.
+
+## Hold a repo
+
+To pause DW Save for one repo, put a file named `.dwsave-hold` in that repo's root folder. While it is there, DW Save skips the repo completely: nothing is added, committed, pulled or pushed, and its `.git` folder is not touched. Every other repo still saves.
+
+```bash
+printf 'reason: C3 texts landing\nby: <your name>\n' > "/path/to/your/repo/.dwsave-hold"
+```
+
+- **Make it in Terminal, not in an editor.** The name must be exactly `.dwsave-hold`. TextEdit saves it as `.dwsave-hold.txt` (and Finder hides the `.txt`), and a stray space at the end of the name also breaks it; neither one holds. After making it, run DW Save once and check that the result line ends with `(held: <repo>)`. `--doctor` points out a near-miss name when the real one is missing.
+- **Anything there holds.** An empty file, a folder or a link with that name holds just the same. What you write inside is only a note: DW Save never reads it to decide.
+- **You will see it.** The result line ends with `(held: <repo>)`, and the DW Save Status card says `HELD - not saved, not pushed (<first line>). To release: delete .dwsave-hold in the repo root`. A hold is not an error.
+- **To release, delete the file** (`rm "/path/to/your/repo/.dwsave-hold"`). There is no expiry. The next DW Save saves and pushes as usual.
+- **While held, the repo has no backup.** `--doctor` lists every held repo as `HELD since <date>` and warns when a hold is older than 14 days.
+- **Keep it out of git.** The Seed's `.gitignore` ignores `.dwsave-hold*` (renamed copies too). In your own repos, add the same line to their `.gitignore`.
+- **Releasing a hold on a public repo publishes what built up behind it.** Delete a hold only when you mean to publish.
 
 ## Prerequisites
 
@@ -138,6 +155,8 @@ This lets you "save" your work to git from inside Obsidian.
 If you still see no notice, confirm the save landed before assuming failure: check `git log` in the repo or the repo page on GitHub. A silent notification path is not a failed save.
 
 Now Cmd+Shift+S in Obsidian will: save + push + notification.
+
+> **Point the hotkey at the Seed copy.** The hold switch (see Hold a repo) and other fixes reach you only through the Seed copy of the script (`.../_DataWizard/Seed/Scripts/datawizard-sync.sh`). If the hotkey runs a `~/Scripts` copy, it keeps the old behavior: a held repo would still be saved. Run `bash ".../_DataWizard/Seed/Scripts/datawizard-sync.sh" --doctor`: section 6 must say `command runs this script`, and section 5 must not say the launchd agent runs a different copy. If either does, re-run `--install`.
 
 *Note for developers: [a fork of this plugin](https://github.com/kalliopeargentina/obsidian-shellcommands) enables keyring access for secrets like API keys and credentials.*
 

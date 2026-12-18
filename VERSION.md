@@ -1,5 +1,5 @@
 
-seed: 1.17.0
+seed: 1.17.1
 protocol: 1.8
 project_instructions: 4.10
 
@@ -22,6 +22,18 @@ On 2026-10-17 the Seed repo's git history was rewritten a second time (privacy a
 **Forks:** a fork made before 2026-10-17 still serves the old commits. Delete it and fork again; re-apply any local work as a new branch on the new `main`. Never merge a pull request that lists hundreds of commits or says "unrelated histories" - that is the old history coming back.
 
 Never use `git pull --allow-unrelated-histories` or any merge to recover. (DataWizard, 2026-10)
+
+## What's New in 1.17.1
+
+**Patch release (2026-12-18): DW Save hold switch.** One script change, one doc section, one `.gitignore` line. Shipped in the Seed:
+
+- `Scripts/datawizard-sync.sh`: a file, folder or link named `.dwsave-hold` in a repo's root folder holds that repo. DW Save skips it fully: nothing added, committed, pulled or pushed, and its `.git` folder is not touched. The result line ends with `(held: <repo>)` and the DW Save Status card says `HELD - not saved, not pushed (<first line>)`. A hold is not an error. Only deleting the file releases it; there is no expiry. `--doctor` lists each held repo as `HELD since <date>`, warns when a hold is older than 14 days, points out a near-miss name such as `.dwsave-hold.txt` (which does not hold), and no longer says "press DW Save" for a held repo. The doctor's git reads no longer refresh any index.
+- `Scripts/datawizard-sync-setup.md`: new section "Hold a repo" (make the file in Terminal, not TextEdit); Step 5 gains a note: point the hotkey at the Seed copy of the script, and check it with `--doctor`.
+- `.gitignore`: ignores `.dwsave-hold*` (renamed copies too).
+
+**Action for other projects:** to use a hold in your own repo, add `.dwsave-hold*` to that repo's `.gitignore`. If your DW Save hotkey or launchd agent runs a `~/Scripts` copy, re-run `--install` so it runs the Seed copy, or the hold does nothing.
+
+**Propagation:** `update_seed.sh`. No Project Instructions change and no re-paste. `protocol` stays 1.8. (DataWizard, 2026-12)
 
 ## What's New in 1.17.0
 
