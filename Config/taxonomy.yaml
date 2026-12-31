@@ -1,0 +1,206 @@
+# DataWizard Content Type Taxonomy - machine-readable canon
+#
+# Consumers: classify.py, dw_lint.py, enrichment pipeline, MOC generator.
+# Human-readable companion doc: Seed/Protocols/Content Type Taxonomy.md
+# This file is the canonical source for type VALIDITY; the .md doc carries
+# the full prose signals and the classifier decision tree.
+#
+# Instance extensions: this shipped file must not reference instance-local
+# types. Instances extend via an overlay file - see `overlay` below.
+#
+# Created: 2026-06-12 (P2)
+# 2026-10-06: infrastructure_types + exchange-note, coordination-board,
+#   coordination-board-archive (no taxonomy_version bump)
+# 2026-10-18: infrastructure_types + protocol-section, skill-reference
+#   (Registry and session-closer sectioning; no taxonomy_version bump)
+# 2026-11-01: infrastructure_types + coordination-board-targets
+#   (board well-known targets file; no taxonomy_version bump)
+# 2026-11-02: infrastructure_types + coordination-board-inbox
+#   (board index plus one inbox per project; no taxonomy_version bump)
+# 2026-11-10: taxonomy_version 2.8 - new content type homepage (a
+#   clipped organization page, carries core_id when a core exists); entity
+#   narrowed to core records only, never assigned by the classifier
+# 2026-11-10: homepage and person yaml_note point at YAML Schema
+#   Holonic Records (Capture pointer); no taxonomy_version bump
+
+meta:
+  taxonomy_version: "2.8"
+  schema_version: 1
+  source_doc: "Seed/Protocols/Content Type Taxonomy.md"
+
+# ---------------------------------------------------------------------------
+# Content types - source material the enrichment pipeline processes
+# ---------------------------------------------------------------------------
+content_types:
+  article:
+    description: "Prose content - essays, blog posts, reports, opinion pieces, academic writing"
+    signals: "Narrative paragraphs, byline/author, publication date, no product/service offerings"
+  entity:
+    description: "Core record only - the one canonical record for an org, person, tool or other subject, in the owning vault's _Entities/, with entity_kind and core_id (YAML Schema, Holonic Records); a clipped web page is never entity"
+    signals: "None for the classifier - made by the federating skill, never classifier-assigned"
+    classifier_assignable: false   # documentation only; classify.py hardcodes the entity -> homepage remap
+  homepage:
+    description: "Clipped web page of one organization, company, collective, project, or initiative; persistent, not time-bounded; lives in _Clippings/"
+    signals: "URL, about-us language, mission statement, team listings, programs, calls to action; no specific event dates"
+    yaml_additions: [core_id]
+    yaml_note: "core_id only when that organization has a core; never hid or entity_kind; the classifier never writes core_id; written only for a human-confirmed match; rule in YAML Schema Holonic Records (Capture pointer)"
+  event:
+    description: "Clipped event listing - gathering, conference, festival with specific dates, location, program"
+    signals: "URL + specific dates + physical location + agenda/lineup/speakers; registration links"
+    yaml_additions: [event_date, event_location]
+  person:
+    description: "A note about one person that is not a core - clipped personal page, profile, bio, portfolio, or people-folder note; a person core is type entity, entity_kind person"
+    signals: "Biographical language, headshot, role/title, personal projects"
+    yaml_additions: [core_id]
+    yaml_note: "core_id only when that person has a core; never hid or entity_kind; the classifier never writes core_id; written only for a human-confirmed match; rule in YAML Schema Holonic Records (Capture pointer)"
+  document:
+    description: "Purposefully constructed working doc - proposals, pitches, strategy docs, plans"
+    signals: "Constructed toward a specific goal or audience; no publication intent; project-specific"
+  video-transcript:
+    description: "Transcript of a public video (YouTube, Vimeo, similar); public/published content"
+    signals: "YouTube/Vimeo URL, timestamps, speaker labels, lecture or conversational structure"
+  podcast-transcript:
+    description: "Transcript of a published podcast episode"
+    signals: "Podcast/RSS URL, show + episode structure, host-guest dynamic"
+    yaml_additions: [show, episode]
+  meeting-transcript:
+    description: "Raw transcript from a personal meeting (Fathom or similar); private"
+    signals: "Fathom URL, speaker labels with emails, conversational tone, action items"
+  voice-memo-transcript:
+    description: "Transcript of a personal voice memo (Whisper); single speaker"
+    signals: "No URL, single or no speaker labels, stream-of-consciousness, transcription artifacts"
+  meeting-note:
+    description: "Personal notes taken during or after a meeting (not raw transcript)"
+    signals: "Date-prefixed filenames, informal bullets, personal observations, no Fathom URL"
+  seedpod:
+    description: "Multi-idea personal note - multiple distinct ideas separated by line breaks"
+    signals: "No meaningful URL, multiple ideas, informal tone, line breaks between ideas"
+    enrichment_note: "Tags and themes only; no companion note"
+  seed:
+    description: "Raw idea, observation, question, or fragment; title often IS the content"
+    signals: "1-3 lines or under 300 chars, no URL/source, reads like a thought"
+    enrichment_note: "Tags and themes in YAML only; no companion note"
+  garden:
+    description: "Synthesis note clustering related seeds/seedpods into a coherent project concept; intermediate stage between raw seeds and DW-bootstrapped projects"
+    signals: "Links to multiple seeds/seedpods, synthesis narrative, stage field, lives in a project folder or _Gardens/"
+    yaml_additions: [stage, gardeners]
+    enrichment_note: "Not enriched by the standard pipeline - gardens ARE a synthesis output"
+  resource:
+    description: "Reference material, frameworks, foundational documents, methodology docs"
+    signals: "Informational/educational tone, not time-bound, not project-specific"
+  resource-list:
+    description: "Curated collection of links to other resources"
+    signals: "Dominated by URLs, list structure, minimal prose per item"
+  multi-part:
+    description: "One chapter/section of a larger work"
+    signals: "Numbered titles, shared source domain/author, sequential content"
+    yaml_additions: [series, chapter]
+  video:
+    description: "A video page (YouTube/Vimeo); transcript appended to note body when available"
+    signals: "YouTube/Vimeo URL or embed; any content length"
+    yaml_additions: [has_transcript, transcript_date]
+    classifier_rule: "Any note with a YouTube or Vimeo URL -> video, always; no LLM needed"
+  companion:
+    description: "AI-generated enrichment of a source note, created by the pipeline; includes corpus-mode companions (marked by corpus_context field)"
+    signals: "source field in YAML, lives in _Companions/ or a corpus folder, c_ filename prefix"
+    enrichment_note: "Never enriched further - these ARE the enrichment output"
+  message:
+    description: "Asynchronous communication to/from a specific person - voice note, audio or text message"
+    signals: "Directed at a specific person, one-directional, often transcribed from audio message"
+
+# ---------------------------------------------------------------------------
+# Infrastructure types - DW project machinery, not pipeline source material
+# (scoped list; one-liners, not full taxonomy entries)
+# ---------------------------------------------------------------------------
+infrastructure_types:
+  project-doc: "Project infrastructure - 0.x files, session log sections, action items, trackers"
+  design-doc: "Design documents, build plans, specs, architecture notes"
+  research-note: "Research findings, tool evaluations, deep-read notes"
+  feature-request: "Feature request filed against DW or a project"
+  bug-report: "Bug report"
+  skill-request: "Request for a new or changed skill"
+  skill: "SKILL.md files and skill definitions"
+  skill-reference: "Reference file under a skill's references/ folder (progressive disclosure; moved verbatim from SKILL.md)"
+  guide: "How-to and onboarding guides"
+  guide-section: "Section file of a sectioned guide (shell + sections pattern)"
+  quest: "Quest files (TMS)"
+  protocol: "Protocol documents"
+  protocol-section: "Section file of a sectioned protocol (shell + sections pattern)"
+  scan-report: "Vault scans, audits, lint reports, triage worklists"
+  processing-report: "Pipeline/enrichment run reports"
+  config: "Machine-readable or config-carrying docs"
+  dashboard: "Dashboard and embed surfaces"
+  exchange-note: "Session Exchange notes between instances - plans, reviews, reports, handoffs, briefs"
+  coordination-board: "The vault-level coordination board index (_Coordination/Board.md) and its template"
+  coordination-board-inbox: "One inbox per project beside the board index (_Coordination/Inbox/<ABBR>.md): the live asks addressed to that project alone; written by board.py render"
+  coordination-board-archive: "Monthly archive of terminal board rows (_Coordination/Board Archive/YYYY-MM.md, continued in parts YYYY-MMb.md, ...)"
+  coordination-board-targets: "Well-known targets list beside the board (_Coordination/Board - Targets.md); written once by render when missing, edited by hand"
+
+# ---------------------------------------------------------------------------
+# Retired types - hard renames from taxonomy history; replacement is canonical
+# ---------------------------------------------------------------------------
+retired:
+  concept: "tags: [concept]"
+  capture: seedpod
+  reference: resource
+  meeting: meeting-note
+  summary: companion
+  AIsummary: companion
+  AI: "tag: ai-generated"
+  AI_generated: "tag: ai-generated"
+  AI-written: "tag: ai-generated"
+  transcript: video-transcript
+  voice-memo: voice-memo-transcript
+  event-capture: seedpod
+  corpus-source: companion   # was only ever a skill-template slip; corpus mode is marked by corpus_context, not type
+
+# ---------------------------------------------------------------------------
+# Fold map - observed synonym drift -> canonical target (migrate on touch;
+# lint suggests, never auto-renames)
+# ---------------------------------------------------------------------------
+fold_map:
+  research: research-note
+  research-doc: research-note
+  research-stub: research-note
+  triage-report: scan-report
+  enrichment-processing-report: processing-report
+  batch-status: processing-report
+  design: design-doc
+  design-notes: design-doc
+  build-plan: design-doc
+  analysis: design-doc
+  workshop-note: project-doc
+  quest-index: project-doc
+
+# Ambiguous low-count types - lint reports these at info level for human
+# review on touch; no fold target assigned yet
+review_types:
+  - utility
+  - test-artifact
+  - skill-reference
+  - feedback
+  - prompt-template
+  - corpus-registry
+
+# ---------------------------------------------------------------------------
+# Folder routing hints (classifier shortcuts; full tree in the .md doc)
+# ---------------------------------------------------------------------------
+folder_routing:
+  "_Transcripts/": meeting-transcript
+  "_Meetings/": meeting-note
+  "_Companions/": companion
+  "_Gardens/": garden
+
+# ---------------------------------------------------------------------------
+# Instance overlay mechanism
+# ---------------------------------------------------------------------------
+# Instances extend the taxonomy WITHOUT editing this shipped file.
+# Default overlay path, relative to the vault: the DW project home's
+# Config folder, e.g.:
+#   Workshop - <ProjectName>/Config/taxonomy_local.yaml
+# Consumers (classify.py, dw_lint.py) merge the overlay over this base:
+#   - overlay MAY add content_types, infrastructure_types, fold_map entries,
+#     and enrichment_policies for its own types
+#   - overlay MAY NOT remove or redefine shipped types (lint flags this)
+overlay:
+  default_path: "Config/taxonomy_local.yaml"   # relative to the project home folder

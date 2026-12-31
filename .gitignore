@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# DataWizard commit guard breadcrumb (per-clone, regenerated; never commit)
+SYNC-BLOCKED.md
+
+# Obsidian workspace (per-user, not for sync)
+.obsidian/
+.trash/
+
+# User-specific config
+Vault Config.md
+task-manager-config.md
+
+# Telegram harvester artifacts (credentials and session files - never commit)
+Scripts/.env
+Scripts/*.session
+Scripts/output/
+Scripts/t/
+Scripts/__pycache__/
+*.pyc
+Scripts/*.session-journal
+
+# Rollback copies - keep out of the published Seed
+*.bak
+
+# DW Save hold switch - a per-clone pause, never published; the wildcard keeps
+# renamed copies (.dwsave-hold.old) out too
+.dwsave-hold*
